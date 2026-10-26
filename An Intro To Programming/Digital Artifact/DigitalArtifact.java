@@ -7,12 +7,12 @@ public class MenuSystemLoopArtifact {
         // GET USER PERSONAL INFORMATION
 
         Scanner inputScanner = new Scanner(System.in); // creates a new scanner
-        System.out.println("Hello and welcome to the greeting page. Let's customise your experience here");
+        System.out.println("Hello and welcome to the noughts and crosses game. Let's customise your experience here");
 
-        System.out.println("What is your first name? "); // asks user for first na,e
-        String firstName = inputScanner.nextLine();
+        System.out.println("player 1: What is your name? "); // asks user for first na,e
+        String PlayerOneName = inputScanner.nextLine();
         
-        System.out.println("Welcome " + firstName + ", what is your Surname? "); // asks user for surname
+        System.out.println("Welcome " + PlayerOneName + ", what symbol would you like to play as ? "); // asks user for surname
         String surname = inputScanner.nextLine();
         
         System.out.println("What company do you work at, " + firstName + "?"); // asks user for company
