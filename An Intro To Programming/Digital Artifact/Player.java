@@ -1,5 +1,14 @@
 import java.util.Scanner;
 public class Player {
+    /// initilise player OOP Properties
+    private String playerSymbol;
+    private int playerMatches;
+    private int playerWins;
+    private int playerXP;
+    private int playerCoinCount;
+    ///
+
+    ///
     public static void main(String[] args) {
         
         
@@ -26,9 +35,11 @@ public class Player {
     private  OnboardNewPlayer() {
         System.out.println("Hello New Player: What is your name? "); // asks user for first na,e
         String PlayerName = inputScanner.nextLine();
-        /// ADD IN HERE ERROR DECTECTION - EG ONE SYMBOL, AND PLAYERS CANNOT HAVE THE SAME SYMBOL. 
-        System.out.println("Welcome " + PlayerName + ", what symbol would you like to play as ? "); // asks user for surname
+        do {
+            System.out.println("Welcome " + PlayerName + ", what symbol would you like to play as ? "); // asks user for surname
         String Symbol = inputScanner.nextLine();
+        } while (symbol != playerSymbol);
+        
         
         
         System.out.println("Thank you! We have succesfully onboarded you to the game, " + PlayerName);  // summary msg
@@ -36,6 +47,26 @@ public class Player {
     private LoadPlayer {
         
     }
-    
+
+    public String getPlayerSymbol() { // returns the player seleted symbol
+        return playerSymbol;
+    }
+
+    public String getPlayerMatches() { // returns the player matches played count
+        return playerMatches;
+    }
+    public String getPlayerWins() { // returns the players win count
+        return playerWins;
+    }
+    public String getPlayerXP() { // returns the players XP
+        return playerXP;
+    }
+    public Player(String playerSymbol, int playerMatches, int playerWins, int playerXP, int playerCoinCount ) { //initilise player constructor, via private vars at top
+        this.playerSymbol = playerSymbol;
+        this.playerMatches = playerMatches;
+        this.playerWins = playerWins;
+        this.playerXP = playerXP;
+        this.playerCoinCount =playerCoinCount;
+    }
 
 }

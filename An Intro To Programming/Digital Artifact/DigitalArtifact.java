@@ -48,7 +48,7 @@ public class MenuSystemLoopArtifact {
              while (isInputValid == false) ;
         
         if (inputChoice == 1) { // directs the user to the correct function depending on their input -> to run the output
-            menuOption1(firstName,surname);
+            menuOption1(firstName,surn6ame);
         }
         else if (inputChoice == 2) {
             menuOption2(firstName,company);
