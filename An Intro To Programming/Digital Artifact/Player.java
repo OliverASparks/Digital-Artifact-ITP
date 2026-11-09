@@ -7,8 +7,6 @@ public class Player {
     private int playerXP;
     private int playerCoinCount;
     ///
-
-    ///
     public static void main(String[] args) {
         
         
@@ -22,43 +20,49 @@ public class Player {
         System.out.println("Would you like to " + "\n" + " 1) load a player profile " + "\n" + "2) create a new player");
         String onboardMode = inputScanner.nextLine();
 
-        if (onboardMode == 1) {
+        if (onboardMode.equals(1) ) {
             OnboardNewPlayer();
         }
-        else if (onboardMode == 2) {
+        else if (onboardMode.equals(2)) {
             LoadPlayer();
 
         }
         
         }
     }
-    private  OnboardNewPlayer() {
+    ///
+    
+    private static void OnboardNewPlayer() {
+        
+        Scanner inputScanner = new Scanner(System.in); // creates a new scanner
+        String Symbol = "";
         System.out.println("Hello New Player: What is your name? "); // asks user for first na,e
         String PlayerName = inputScanner.nextLine();
         do {
             System.out.println("Welcome " + PlayerName + ", what symbol would you like to play as ? "); // asks user for surname
-        String Symbol = inputScanner.nextLine();
-        } while (symbol != playerSymbol);
+         Symbol = inputScanner.nextLine();
+        } while (Symbol != Player.getPlayerSymbol());
         
         
         
         System.out.println("Thank you! We have succesfully onboarded you to the game, " + PlayerName);  // summary msg
     }
-    private LoadPlayer {
+    private static void LoadPlayer() {
+        System.out.println("Please enter the path of the file where your save point is located");
         
     }
 
-    public String getPlayerSymbol() { // returns the player seleted symbol
+    public static String getPlayerSymbol() { // returns the player seleted symbol
         return playerSymbol;
     }
 
-    public String getPlayerMatches() { // returns the player matches played count
+    public int getPlayerMatches() { // returns the player matches played count
         return playerMatches;
     }
-    public String getPlayerWins() { // returns the players win count
+    public int getPlayerWins() { // returns the players win count
         return playerWins;
     }
-    public String getPlayerXP() { // returns the players XP
+    public int getPlayerXP() { // returns the players XP
         return playerXP;
     }
     public Player(String playerSymbol, int playerMatches, int playerWins, int playerXP, int playerCoinCount ) { //initilise player constructor, via private vars at top
@@ -67,6 +71,14 @@ public class Player {
         this.playerWins = playerWins;
         this.playerXP = playerXP;
         this.playerCoinCount =playerCoinCount;
+    }
+    public void returnStats() {
+        // returns the players stats
+        System.out.println("Placeholder");
+    }
+    public void shop() {
+        // loads the shop
+        System.out.println("Placeholder");
     }
 
 }
