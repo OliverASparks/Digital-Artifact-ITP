@@ -1,6 +1,13 @@
+import java.util.Scanner;
 public class Game {
     String[][] gameGrid = new String[3][3]; // initilise the game grid, using a 3D ARRAY in form of row, col
     Player playerArray[];
+    private int currentPlayerIndex = 0; 
+    int gameIndex;
+    Scanner inputScanner = new Scanner(System.in);
+
+    public Game(){
+    }
     public static void main(String[] args) {
         
         // Example Game Grid
@@ -49,24 +56,48 @@ public class Game {
 
     }
 
-    public void checkForWin() {
+    public void checkForWin(int row, int col) {
         // checks for a win after a move has been made
         System.out.println("Placeholder");
     }
 
-    public void checkIfMoveIsAllowed() {
+    public boolean checkIfMoveIsAllowed(int row, int col) {
         // checks if a move is allowed to be made
-        System.out.println("Placeholder");
+        String getCurrentPlace = gameGrid[row][col];
+        if (getCurrentPlace != "") {
+            return false;
+        }
+        else
+            return true;
+
     }
 
     public void initiliseNextTurn() {
         //gets the game ready for the next turn
-        System.out.println("Placeholder")
+        
+    }
+    public int getCurrentPlayerIndex() {
+        return this.currentPlayerIndex;
     }
 
     public void winningCeromony() {
         // congratulates a player for winning/ notification of a draw
-        System.out.println("Placeholder");
+        System.out.println("Congrats " + playerArray[getCurrentPlayerIndex()].getPlayerName() + " you have won the game of noughts and crosses!");
+        try {
+            System.out.println("Would you like to start a new game? please enter 1 to start a new game, or 2 to return to the menu or 3 to quit the application");
+            int menuInput = inputScanner.nextInt();
+            if (menuInput == 1) {
+                nextGame();
+            }
+            else if (menuInput == 2) {
+
+
+            }
+            else {
+                System.out.println("The application will now exit. Thank you for playing!");
+                System.exit(0);
+            }
+        }
     }
 
     public void nextGame() {

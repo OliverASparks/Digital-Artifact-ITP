@@ -1,11 +1,14 @@
 import java.util.Scanner;
 public class Player {
     /// initilise player OOP Properties
-    private String playerSymbol;
+    
     private int playerMatches;
+    private String playerSymbol;
+    private String playerName;
     private int playerWins;
     private int playerXP;
     private int playerCoinCount;
+
     ///
     public static void main(String[] args) {
         
@@ -40,8 +43,9 @@ public class Player {
         String PlayerName = inputScanner.nextLine();
         do {
             System.out.println("Welcome " + PlayerName + ", what symbol would you like to play as ? "); // asks user for surname
-         Symbol = inputScanner.nextLine();
-        } while (Symbol != Player.getPlayerSymbol());
+            inputtedSymbol = inputScanner.nextLine();
+            this.playerSymbol = inputtedSymbol;
+        } while (checkIfSymbolAllowed(inputtedSymbol) != true)
         
         
         
@@ -52,18 +56,22 @@ public class Player {
         
     }
 
-    public static String getPlayerSymbol() { // returns the player seleted symbol
-        return playerSymbol;
+    public String getPlayerSymbol() { // returns the player seleted symbol
+        return this.playerSymbol;
     }
 
     public int getPlayerMatches() { // returns the player matches played count
-        return playerMatches;
+        return this.playerMatches;
     }
     public int getPlayerWins() { // returns the players win count
-        return playerWins;
+        return this.playerWins;
+    }
+
+    public String getPlayerName() { // returns the players win count
+        return this.playerName;
     }
     public int getPlayerXP() { // returns the players XP
-        return playerXP;
+        return this.playerXP;
     }
     public Player(String playerSymbol, int playerMatches, int playerWins, int playerXP, int playerCoinCount ) { //initilise player constructor, via private vars at top
         this.playerSymbol = playerSymbol;
@@ -79,6 +87,16 @@ public class Player {
     public void shop() {
         // loads the shop
         System.out.println("Placeholder");
+    }
+
+    public boolean checkIfSymbolAllowed(String symbol, Player playerArray[]) {
+        boolean isSymbolAllowed = true;
+        for (Player thisplayer : playerArray)
+            if (thisplayer.playerSymbol == symbol) {
+                isSymbolAllowed = false;
+            }
+        return isSymbolAllowed;
+
     }
 
 }
