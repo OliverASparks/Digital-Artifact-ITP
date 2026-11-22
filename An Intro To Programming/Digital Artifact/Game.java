@@ -80,6 +80,31 @@ public class Game {
         return this.currentPlayerIndex;
     }
 
+    public void playTurn() {
+        Boolean isInputValid = false;
+        int rowInput = 0;
+        int colInput = 0;
+        while (isInputValid == false) {
+            System.out.println("Please enter the row of the square you would like to place at: ");
+            rowInput = inputScanner.nextInt();
+            System.out.println("Please enter the col of the square you wish to place at: ");
+            colInput = inputScanner.nextInt();
+
+            if (gameGrid[rowInput][colInput] != "") {
+                System.out.println("This square has already been taken, please enter the location of a square that has not yet been played at ");
+            }
+            else
+            {
+                isInputValid = true;
+            }
+        }
+        gameGrid[rowInput][colInput] = playerArray[currentPlayerIndex].getPlayerSymbol();
+        System.out.println(playerArray[currentPlayerIndex].getPlayerName() + "Succesfully placed your")
+        
+
+
+    }
+
     public void winningCeromony() {
         // congratulates a player for winning/ notification of a draw
         System.out.println("Congrats " + playerArray[getCurrentPlayerIndex()].getPlayerName() + " you have won the game of noughts and crosses!");
