@@ -1,15 +1,17 @@
 import java.util.Scanner;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.io.File;
+import java.io.FileNotFoundException;
 public class Player {
     /// initilise player OOP Properties
     
-    private int playerMatches;
-    private String playerSymbol;
-    private String playerName;
-    private int playerWins;
-    private int playerXP;
-    private int playerCoinCount;
+    private int _playerMatches;
+    private String _playerSymbol;
+    private String _playerName;
+    private int _playerWins;
+    private int _playerXP;
+    private int _playerCoinCount;
 
     ///
     public static void main(String[] args) {
@@ -37,7 +39,7 @@ public class Player {
     }
     ///
     
-    private static void OnboardNewPlayer() {
+    private boolean void OnboardNewPlayer() {
         
         Scanner inputScanner = new Scanner(System.in); // creates a new scanner
         String Symbol = "";
@@ -45,9 +47,10 @@ public class Player {
         String PlayerName = inputScanner.nextLine();
         do {
             System.out.println("Welcome " + PlayerName + ", what symbol would you like to play as ? "); // asks user for surname
-            inputtedSymbol = inputScanner.nextLine();
-            this.playerSymbol = inputtedSymbol;
-        } while (checkIfSymbolAllowed(inputtedSymbol) != true)
+            String symbolEntered = inputScanner.nextLine();
+           
+            this._playerSymbol = symbolEntered;
+        } while (checkIfSymbolAllowed(symbolEntered) != true)
         
         
         
@@ -59,28 +62,49 @@ public class Player {
     }
 
     public String getPlayerSymbol() { // returns the player seleted symbol
-        return this.playerSymbol;
+        return this._playerSymbol;
     }
-
     public int getPlayerMatches() { // returns the player matches played count
-        return this.playerMatches;
+        return this._playerMatches;
     }
     public int getPlayerWins() { // returns the players win count
-        return this.playerWins;
+        return this._playerWins;
     }
-
+    public int getCurrentCoinAmount() { // returns the players win count
+        return this._playerCoinCount;
+    }
     public String getPlayerName() { // returns the players win count
-        return this.playerName;
+        return this._playerName;
     }
     public int getPlayerXP() { // returns the players XP
-        return this.playerXP;
+        return this._playerXP;
     }
+    public String setPlayerSymbol(String symbol){
+        _playerSymbol = symbol;
+    }
+    public String setPlayerName(String name) {
+        _playerName = name;
+    }
+    public int setPlayerMatches(int playerMatches){
+        _playerMatches = playerMatches;
+    }
+    public int setPlayerWins(int playerWins){
+        _playerWins = playerWins;
+    }
+    public int setCurrentCoinAmount(int coins){
+        _playerCoinCount = coins;
+    }
+    public int setXP(int xp){
+        _playerXP = xp;
+    }
+    
+    
     public Player(String playerSymbol, int playerMatches, int playerWins, int playerXP, int playerCoinCount ) { //initilise player constructor, via private vars at top
-        this.playerSymbol = playerSymbol;
-        this.playerMatches = playerMatches;
-        this.playerWins = playerWins;
-        this.playerXP = playerXP;
-        this.playerCoinCount =playerCoinCount;
+        this._playerSymbol = playerSymbol;
+        this._playerMatches = playerMatches;
+        this._playerWins = playerWins;
+        this._playerXP = playerXP;
+        this._playerCoinCount =playerCoinCount;
     }
     public void returnStats() {
         // returns the players stats
@@ -94,14 +118,14 @@ public class Player {
     public boolean checkIfSymbolAllowed(String symbol, Player playerArray[]) {
         boolean isSymbolAllowed = true;
         for (Player thisplayer : playerArray)
-            if (thisplayer.playerSymbol == symbol) {
+            if (thisplayer._playerSymbol == symbol) {
                 isSymbolAllowed = false;
             }
         return isSymbolAllowed;
 
     }
 
-    public boolean writePlayerSaveData(Player Currentplayer){
+    public boolean writePlayerSaveData(Player Currentplayer){ // writes the players data to a save txt file at the end of the game.
         try {
             String fileName = Currentplayer.getPlayerName() + ".txt"; 
             FileWriter playerSaveWriter = new FileWriter(fileName);
@@ -109,9 +133,50 @@ public class Player {
             playerSaveWriter.write(Currentplayer.getPlayerMatches());
             playerSaveWriter.write(Currentplayer.getPlayerWins());
             playerSaveWriter.write(Currentplayer.getPlayerXP());
-
+            playerSaveWriter.write(Currentplayer.getCurrentCoinAmount());
             playerSaveWriter.close();
+            return true;
         }
+        catch (Exception error){
+            System.out.println("Sorry an unexpected error occured whilst writing the save file: " + error);
+            return false;
+        }
+
+    }
+
+    public boolean loadPlayerSaveData(Player currentPlayer){ // responible for loading data from save files.
+        Scanner inputScanner = new Scanner(System.in);
+        System.out.println("Please enter the location of the text file to load");
+        String fileSaveLocation = inputScanner.nextLine();
+    
+        File myFile = new File(fileSaveLocation);
+        int currentLineCount = 0;
+        try (Scanner myFileReader = new Scanner(myFile)) {
+            while (myFileReader.hasNextLine()) {
+                int data = myFileReader.nextInt();
+                if (currentLineCount == 0) {
+                    String stringReader = myFileReader.nextLine();
+                    currentPlayer.setPlayerName(stringReader);
+                }
+                if (currentLineCount == 1){
+                    currentPlayer.setPlayerMatches(data);
+                }
+                else if (currentLineCount == 2){
+                    currentPlayer.setPlayerWins(data);
+                }
+                else if (currentLineCount == 3){
+                    currentPlayer.setXP(data);
+                }
+                else if (currentLineCount == 4) {
+                    currentPlayer.setCurrentCoinAmount(data);
+                }
+            }
+
+        }
+
+        
+        
+
     }
 
 }
