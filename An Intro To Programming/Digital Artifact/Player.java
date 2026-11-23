@@ -1,4 +1,6 @@
 import java.util.Scanner;
+import java.io.FileWriter;
+import java.io.IOException;
 public class Player {
     /// initilise player OOP Properties
     
@@ -97,6 +99,19 @@ public class Player {
             }
         return isSymbolAllowed;
 
+    }
+
+    public boolean writePlayerSaveData(Player Currentplayer){
+        try {
+            String fileName = Currentplayer.getPlayerName() + ".txt"; 
+            FileWriter playerSaveWriter = new FileWriter(fileName);
+            playerSaveWriter.write(Currentplayer.getPlayerName());
+            playerSaveWriter.write(Currentplayer.getPlayerMatches());
+            playerSaveWriter.write(Currentplayer.getPlayerWins());
+            playerSaveWriter.write(Currentplayer.getPlayerXP());
+
+            playerSaveWriter.close();
+        }
     }
 
 }

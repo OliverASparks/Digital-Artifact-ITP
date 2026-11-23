@@ -56,9 +56,10 @@ public class Game {
 
     }
 
-    public void checkForWin(int row, int col) {
+    public boolean checkForWin() {
         // checks for a win after a move has been made
-        System.out.println("Placeholder");
+        String currentPlayerSymbol = playerArray[getCurrentPlayerIndex()].getPlayerSymbol();
+
     }
 
     public boolean checkIfMoveIsAllowed(int row, int col) {
@@ -89,17 +90,20 @@ public class Game {
             rowInput = inputScanner.nextInt();
             System.out.println("Please enter the col of the square you wish to place at: ");
             colInput = inputScanner.nextInt();
-
-            if (gameGrid[rowInput][colInput] != "") {
+           
+            isInputValid = checkIfMoveIsAllowed(rowInput, colInput);
+            if (isInputValid.equals(false)) {
                 System.out.println("This square has already been taken, please enter the location of a square that has not yet been played at ");
             }
             else
-            {
                 isInputValid = true;
-            }
         }
         gameGrid[rowInput][colInput] = playerArray[currentPlayerIndex].getPlayerSymbol();
         System.out.println(playerArray[currentPlayerIndex].getPlayerName() + "Succesfully placed your")
+        boolean hasPlayerWon = checkForWin();
+        if (hasPlayerWon == true){
+            winningCeromony();
+        }
         
 
 
@@ -129,5 +133,17 @@ public class Game {
         // asks the player if they want to continue to the next round, or end the game there.
         System.out.println("Placeholder");
     }
+    public void changeTurn() {
+        if (currentPlayerIndex == 1) {
+            currentPlayerIndex = 0;
+        }
+        else if (currentPlayerIndex == 0) {
+            currentPlayerIndex = 1;
+        }
+
+        System.out.println("It's now " + playerArray[getCurrentPlayerIndex()].getPlayerName() + "'s turn") ;
+        }
+    }
+
     
 }
