@@ -7,6 +7,7 @@ public class Game {
     Scanner inputScanner = new Scanner(System.in);
 
     public Game(){
+        
     }
     public static void main(String[] args) {
         
@@ -59,7 +60,27 @@ public class Game {
     public boolean checkForWin() {
         // checks for a win after a move has been made
         String currentPlayerSymbol = playerArray[getCurrentPlayerIndex()].getPlayerSymbol();
+        boolean hasPlayerWon = false;
+        for (int index = 0; index<=2; index++) {
+            // check for a horizontal win
+            if (gameGrid[0][index] == currentPlayerSymbol && gameGrid[1][index] == currentPlayerSymbol && gameGrid[2][index] == currentPlayerSymbol) {
+                hasPlayerWon = true;
+            }
+            // check for a vertical win
+            if (gameGrid[index][0] == currentPlayerSymbol && gameGrid[index][1] == currentPlayerSymbol && gameGrid[index][2] == currentPlayerSymbol) {
+                hasPlayerWon = true;
+            }
+        }
+        // check for diagnoal win #1
+        if (gameGrid[0][0].equals(currentPlayerSymbol) && gameGrid[1][1].equals(currentPlayerSymbol) && gameGrid[2][2].equals(currentPlayerSymbol)) {
+            hasPlayerWon = true;
+        }
+        // check for diagonal win #2
+        if (gameGrid[0][2].equals(currentPlayerSymbol) && gameGrid[1][1].equals(currentPlayerSymbol) && gameGrid[2][0].equals(currentPlayerSymbol)) {
+            hasPlayerWon = true;
+        }
 
+        return hasPlayerWon;
     }
 
     public boolean checkIfMoveIsAllowed(int row, int col) {
@@ -99,7 +120,7 @@ public class Game {
                 isInputValid = true;
         }
         gameGrid[rowInput][colInput] = playerArray[currentPlayerIndex].getPlayerSymbol();
-        System.out.println(playerArray[currentPlayerIndex].getPlayerName() + "Succesfully placed your")
+        System.out.println(playerArray[currentPlayerIndex].getPlayerName() + "Succesfully placed your symbol at the position indicated.");
         boolean hasPlayerWon = checkForWin();
         if (hasPlayerWon == true){
             winningCeromony();
@@ -127,6 +148,10 @@ public class Game {
                 System.exit(0);
             }
         }
+        catch (Exception e) {
+            System.out.println("Invalid input, the application will now exit. Thank you for playing!");
+            System.exit(0);
+        }
     }
 
     public void nextGame() {
@@ -142,8 +167,7 @@ public class Game {
         }
 
         System.out.println("It's now " + playerArray[getCurrentPlayerIndex()].getPlayerName() + "'s turn") ;
-        }
     }
+}
 
     
-}

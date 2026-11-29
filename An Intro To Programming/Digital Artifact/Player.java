@@ -12,9 +12,10 @@ public class Player {
     private int _playerWins;
     private int _playerXP;
     private int _playerCoinCount;
+    private List<String> playerInventory;
 
     ///
-    public static void main(String[] args) {
+    public void main(String[] args) {
         
         
    
@@ -28,10 +29,10 @@ public class Player {
         String onboardMode = inputScanner.nextLine();
 
         if (onboardMode.equals(1) ) {
-            OnboardNewPlayer();
+            this.OnboardNewPlayer();
         }
         else if (onboardMode.equals(2)) {
-            LoadPlayer();
+            this.LoadPlayer();
 
         }
         
@@ -39,22 +40,24 @@ public class Player {
     }
     ///
     
-    private boolean void OnboardNewPlayer() {
+    private boolean OnboardNewPlayer() {
         
         Scanner inputScanner = new Scanner(System.in); // creates a new scanner
         String Symbol = "";
+        String symbolEntered = "";
         System.out.println("Hello New Player: What is your name? "); // asks user for first na,e
         String PlayerName = inputScanner.nextLine();
         do {
             System.out.println("Welcome " + PlayerName + ", what symbol would you like to play as ? "); // asks user for surname
-            String symbolEntered = inputScanner.nextLine();
+            symbolEntered = inputScanner.nextLine();
            
-            this._playerSymbol = symbolEntered;
-        } while (checkIfSymbolAllowed(symbolEntered) != true)
-        
+            
+        } while (!checkIfSymbolAllowed(symbolEntered));
+        this._playerSymbol = symbolEntered;
         
         
         System.out.println("Thank you! We have succesfully onboarded you to the game, " + PlayerName);  // summary msg
+        return true;
     }
     private static void LoadPlayer() {
         System.out.println("Please enter the path of the file where your save point is located");
@@ -79,22 +82,22 @@ public class Player {
     public int getPlayerXP() { // returns the players XP
         return this._playerXP;
     }
-    public String setPlayerSymbol(String symbol){
+    public void setPlayerSymbol(String symbol){
         _playerSymbol = symbol;
     }
-    public String setPlayerName(String name) {
+    public void setPlayerName(String name) {
         _playerName = name;
     }
-    public int setPlayerMatches(int playerMatches){
+    public void setPlayerMatches(int playerMatches){
         _playerMatches = playerMatches;
     }
-    public int setPlayerWins(int playerWins){
+    public void setPlayerWins(int playerWins){
         _playerWins = playerWins;
     }
-    public int setCurrentCoinAmount(int coins){
+    public void setCurrentCoinAmount(int coins){
         _playerCoinCount = coins;
     }
-    public int setXP(int xp){
+    public void setXP(int xp){
         _playerXP = xp;
     }
     
@@ -171,6 +174,13 @@ public class Player {
                     currentPlayer.setCurrentCoinAmount(data);
                 }
             }
+            return true;
+        }
+
+        catch (Exception e){
+            System.out.println("An error occured whilst reading players's save file data:" + e);
+            return false;
+        }
 
         }
 
