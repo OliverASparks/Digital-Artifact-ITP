@@ -12,7 +12,6 @@ public class Game {
         
     }
 
-
     // getters
     public int getTurnsPlayed(){
         return _turnsPlayed;
@@ -31,17 +30,15 @@ public class Game {
         return _gameStatus;
     }
 
-    // code
-    public static void main(String[] args) {
-        
-        // Example Game Grid
-        //      0   1   2
-        // 0  x  |  o  | x
-        // 1  o  |  x  | x
-        // 2  o  |  o  | x
+            
+    // Example Game Grid
+    //      0   1   2
+    // 0  x  |  o  | x
+    // 1  o  |  x  | x
+    // 2  o  |  o  | x
 
 
-    }
+  
 
     public void displayGrid() {  // displays the game grid to the user at the end of each turn
         System.out.println(" |  1  | 2  | 3 ");
@@ -53,6 +50,7 @@ public class Game {
             System.out.println();
         }
     }
+   
     public void initilisePlayers() {
           // ONBOARD 2X NEW PLAYERS TO THE GAME 
         //[PLAYERS will be able to load progress through the onboarding over there,]
@@ -70,12 +68,13 @@ public class Game {
             
         }
     }
-    public void initiliseGame() {
+    public void initiliseGame() { // MAIN CLASS - SETS UP THE GAME FOR PLAYING 
         // Initilise the game grid
         initiliseGameGrid();
         //Onboard new players
         initilisePlayers();
-
+        displayGrid();
+        playTurn();
 
 
     }
@@ -168,20 +167,28 @@ public class Game {
             winningCeromony();
         }
         // finish the players turn, and move on.
+        incrementTurnsPlayed();
         changeTurn();
+        displayGrid();
 
 
     }
 
     public void winningCeromony() {
         // congratulates a player for winning/ notification of a draw
-        if (getGameStatus().equals("Draw"){
+        if (getGameStatus().equals("Draw")){
             System.out.println("The game has ended in a draw. There is no winner/");
         }
         else {
             System.out.println("Congrats " + playerArray[getCurrentPlayerIndex()].getPlayerName() + " you have won the game of noughts and crosses!");
+            playerArray[getCurrentPlayerIndex()].incrementPlayerWins();
         }
-
+        // increment stats for players
+        for (Player gamePlayer: playerArray){
+            gamePlayer.incrementPlayerMatches();
+            gamePlayer.addPlayerCoins(5);
+            gamePlayer.addPlayerXP(5);
+        }
         try {
             System.out.println("Would you like to start a new game? please enter 1 to start a new game, or 2 to return to the menu or 3 to quit the application");
             int menuInput = inputScanner.nextInt();
@@ -189,7 +196,7 @@ public class Game {
                 nextGame();
             }
             else if (menuInput == 2) {
-
+                
 
             }
             else {
@@ -222,7 +229,7 @@ public class Game {
         System.out.println("It's now " + playerArray[getCurrentPlayerIndex()].getPlayerName() + "'s turn") ;
     }
 
-    public string debugMsgWrite(String type, String message) {
+    public void debugMsgWrite(String type, String message) {
         if (type.equals("Debug")){
             System.out.println("[DEBUG] " +message );
         }

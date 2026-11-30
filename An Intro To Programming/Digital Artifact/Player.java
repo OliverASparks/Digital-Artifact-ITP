@@ -3,6 +3,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.util.ArrayList;
 public class Player {
     /// initilise player OOP Properties
     
@@ -12,7 +13,7 @@ public class Player {
     private int _playerWins;
     private int _playerXP;
     private int _playerCoinCount;
-    private List<String> playerInventory;
+    private ArrayList<String> playerInventory= new ArrayList<String>();
 
     ///
     public void main(String[] args) {
@@ -101,6 +102,23 @@ public class Player {
         _playerXP = xp;
     }
     
+    public int incrementPlayerWins(){
+        _playerWins = _playerWins + 1;
+        return _playerWins;
+    }
+    public int incrementPlayerMatches(){
+        _playerMatches = _playerMatches + 1;
+        return _playerMatches;
+    }
+
+    public int addPlayerXP(int xp){
+        _playerXP = _playerXP + xp;
+        return _playerXP;
+    }
+    public int addPlayerCoins(int coins){
+        _playerCoinCount = _playerCoinCount + coins;
+        return _playerCoinCount;
+    }
     
     public Player(String playerSymbol, int playerMatches, int playerWins, int playerXP, int playerCoinCount ) { //initilise player constructor, via private vars at top
         this._playerSymbol = playerSymbol;
@@ -118,7 +136,7 @@ public class Player {
         System.out.println("Placeholder");
     }
 
-    public boolean checkIfSymbolAllowed(String symbol, Player playerArray[]) {
+    public boolean checkIfSymbolAllowed(String symbol) {
         boolean isSymbolAllowed = true;
         for (Player thisplayer : playerArray)
             if (thisplayer._playerSymbol == symbol) {
@@ -127,7 +145,10 @@ public class Player {
         return isSymbolAllowed;
 
     }
-
+    public void showPlayerStats(){
+        System.out.println("Name:" + getPlayerName() + "\n GamesPlayed: " + getPlayerMatches() + "\n  Player Wins:" + getPlayerWins() + "\n Player XP: " + getPlayerXP() + "\n Coin Count:" + getCurrentCoinAmount());
+    
+    }
     public boolean writePlayerSaveData(Player Currentplayer){ // writes the players data to a save txt file at the end of the game.
         try {
             String fileName = Currentplayer.getPlayerName() + ".txt"; 
@@ -182,11 +203,11 @@ public class Player {
             return false;
         }
 
-        }
-
-        
-        
-
     }
 
+        
+        
+
 }
+
+
