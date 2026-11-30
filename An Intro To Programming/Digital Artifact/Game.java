@@ -4,11 +4,34 @@ public class Game {
     Player playerArray[];
     private int currentPlayerIndex = 0; 
     int gameIndex;
+    private int _turnsPlayed;
+    private String _gameStatus;
     Scanner inputScanner = new Scanner(System.in);
 
     public Game(){
         
     }
+
+
+    // getters
+    public int getTurnsPlayed(){
+        return _turnsPlayed;
+    }
+    public String getGameStatus(){
+        return _gameStatus;
+    }
+
+    // setters
+    public int incrementTurnsPlayed(){
+        _turnsPlayed = _turnsPlayed + 1;
+        return _turnsPlayed;
+    }
+    public String setGameStatus(String status){
+        _gameStatus = status;
+        return _gameStatus;
+    }
+
+    // code
     public static void main(String[] args) {
         
         // Example Game Grid
@@ -79,7 +102,18 @@ public class Game {
         if (gameGrid[0][2].equals(currentPlayerSymbol) && gameGrid[1][1].equals(currentPlayerSymbol) && gameGrid[2][0].equals(currentPlayerSymbol)) {
             hasPlayerWon = true;
         }
+        // update game status
+        if (hasPlayerWon == true){
+            setGameStatus("Winner");
+        }
 
+        if (getTurnsPlayed() >= 9){ // check for a draw
+            hasPlayerWon =true;
+            setGameStatus("Draw");
+        }
+
+        
+        
         return hasPlayerWon;
     }
 
@@ -96,7 +130,15 @@ public class Game {
 
     public void initiliseNextTurn() {
         //gets the game ready for the next turn
-        
+        if (currentPlayerIndex == 1) {
+            currentPlayerIndex =2;
+        }
+        else if (currentPlayerIndex ==2) {
+            currentPlayerIndex =1;
+        }
+        else {
+            debugMsgWrite("Error", "An Error occured whilst trying to change the player in the game");
+        }
     }
     public int getCurrentPlayerIndex() {
         return this.currentPlayerIndex;
@@ -125,14 +167,21 @@ public class Game {
         if (hasPlayerWon == true){
             winningCeromony();
         }
-        
+        // finish the players turn, and move on.
+        changeTurn();
 
 
     }
 
     public void winningCeromony() {
         // congratulates a player for winning/ notification of a draw
-        System.out.println("Congrats " + playerArray[getCurrentPlayerIndex()].getPlayerName() + " you have won the game of noughts and crosses!");
+        if (getGameStatus().equals("Draw"){
+            System.out.println("The game has ended in a draw. There is no winner/");
+        }
+        else {
+            System.out.println("Congrats " + playerArray[getCurrentPlayerIndex()].getPlayerName() + " you have won the game of noughts and crosses!");
+        }
+
         try {
             System.out.println("Would you like to start a new game? please enter 1 to start a new game, or 2 to return to the menu or 3 to quit the application");
             int menuInput = inputScanner.nextInt();
@@ -156,7 +205,8 @@ public class Game {
 
     public void nextGame() {
         // asks the player if they want to continue to the next round, or end the game there.
-        System.out.println("Placeholder");
+        System.out.println("Starting a new game...");
+        Game newGame = new Game();
     }
     public void changeTurn() {
         if (currentPlayerIndex == 1) {
@@ -165,8 +215,26 @@ public class Game {
         else if (currentPlayerIndex == 0) {
             currentPlayerIndex = 1;
         }
+         else {
+            debugMsgWrite("Error", "An Error occured whilst trying to change the player in the game");
+        }
 
         System.out.println("It's now " + playerArray[getCurrentPlayerIndex()].getPlayerName() + "'s turn") ;
+    }
+
+    public string debugMsgWrite(String type, String message) {
+        if (type.equals("Debug")){
+            System.out.println("[DEBUG] " +message );
+        }
+        else if (type.equals("Warning")){
+            System.out.println("[WARNING] " +message );
+        }
+        else if (type.equals("Error")){
+            System.out.println("[ERORR] " +message );
+        }
+        else {
+            System.out.println("[MESSAGE] " + message);
+        }
     }
 }
 
