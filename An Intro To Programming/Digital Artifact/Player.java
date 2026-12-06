@@ -53,7 +53,7 @@ public class Player {
             symbolEntered = inputScanner.nextLine();
            
             
-        } while (!checkIfSymbolAllowed(symbolEntered));
+        } while (!checkIfSymbolAllowed(symbolEntered, playerArray));
         this._playerSymbol = symbolEntered;
         
         
@@ -136,7 +136,7 @@ public class Player {
         System.out.println("Placeholder");
     }
 
-    public boolean checkIfSymbolAllowed(String symbol) {
+    public boolean checkIfSymbolAllowed(String symbol, Player[] playerArray) {
         boolean isSymbolAllowed = true;
         for (Player thisplayer : playerArray)
             if (thisplayer._playerSymbol == symbol) {

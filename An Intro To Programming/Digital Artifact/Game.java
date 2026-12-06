@@ -1,15 +1,16 @@
 import java.util.Scanner;
 public class Game {
     String[][] gameGrid = new String[3][3]; // initilise the game grid, using a 3D ARRAY in form of row, col
-    Player playerArray[];
+    Player playerArray[] = new Player[2]; // initilise the player array, using a 1D ARRAY in form of player index
     private int currentPlayerIndex = 0; 
     int gameIndex;
     private int _turnsPlayed;
-    private String _gameStatus;
+    private String _gameStatus = "in_progress";
     Scanner inputScanner = new Scanner(System.in);
-
+ 
     public Game(){
-        
+        System.out.println("A new game has been created!");
+        initiliseGame();
     }
 
     // getters
@@ -41,11 +42,11 @@ public class Game {
   
 
     public void displayGrid() {  // displays the game grid to the user at the end of each turn
-        System.out.println(" |  1  | 2  | 3 ");
+        System.out.println("  |  1   | 2    | 3 ");
         for (int row = 0; row<=2; row++) {
-            System.out.println((row + 1)   +  "   ");
+            System.out.print((row + 1));
             for (int column = 0; column <=2; column++) {
-                System.out.print(" | " + gameGrid[row][column] + "  | ");
+                System.out.print(" | " + gameGrid[row][column] + "   ");
             }
             System.out.println();
         }
@@ -69,12 +70,16 @@ public class Game {
         }
     }
     public void initiliseGame() { // MAIN CLASS - SETS UP THE GAME FOR PLAYING 
+        initilisePlayers();
         // Initilise the game grid
         initiliseGameGrid();
         //Onboard new players
-        initilisePlayers();
+        
         displayGrid();
-        playTurn();
+        while (getGameStatus().equals("in_progress")) {
+            playTurn();
+        }
+       
 
 
     }
@@ -118,12 +123,31 @@ public class Game {
 
     public boolean checkIfMoveIsAllowed(int row, int col) {
         // checks if a move is allowed to be made
-        String getCurrentPlace = gameGrid[row][col];
-        if (getCurrentPlace != "") {
-            return false;
-        }
-        else
-            return true;
+        try {
+             if (row < 0 || row > 2 || col < 0 || col > 2) {
+                System.out.println("The row and column you have entered is not valid, please enter a row and column between 0-2");
+                return false;
+            
+             }
+             else {
+                String getCurrentPlace = gameGrid[row][col];
+                if (getCurrentPlace == " ") {
+                    return true;
+                }
+                else {
+                    return false;
+                }
+                   
+
+                
+                catch (Exception e){
+                System.out.println("An error occured whilst determining if the move is allowed: " + e);
+                return false;
+                }
+            }
+            
+        
+        
 
     }
 
@@ -189,32 +213,10 @@ public class Game {
             gamePlayer.addPlayerCoins(5);
             gamePlayer.addPlayerXP(5);
         }
-        try {
-            System.out.println("Would you like to start a new game? please enter 1 to start a new game, or 2 to return to the menu or 3 to quit the application");
-            int menuInput = inputScanner.nextInt();
-            if (menuInput == 1) {
-                nextGame();
-            }
-            else if (menuInput == 2) {
-                
-
-            }
-            else {
-                System.out.println("The application will now exit. Thank you for playing!");
-                System.exit(0);
-            }
-        }
-        catch (Exception e) {
-            System.out.println("Invalid input, the application will now exit. Thank you for playing!");
-            System.exit(0);
-        }
+        
     }
 
-    public void nextGame() {
-        // asks the player if they want to continue to the next round, or end the game there.
-        System.out.println("Starting a new game...");
-        Game newGame = new Game();
-    }
+   
     public void changeTurn() {
         if (currentPlayerIndex == 1) {
             currentPlayerIndex = 0;
