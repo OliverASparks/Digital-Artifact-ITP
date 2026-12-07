@@ -1,7 +1,7 @@
 import java.util.Scanner;
 public class Game {
     String[][] gameGrid = new String[3][3]; // initilise the game grid, using a 3D ARRAY in form of row, col
-    Player playerArray[] = new Player[2]; // initilise the player array, using a 1D ARRAY in form of player index
+    private Player _playerArray[] = new Player[2]; // initilise the player array, using a 1D ARRAY in form of player index
     private int currentPlayerIndex = 0; 
     int gameIndex;
     private int _turnsPlayed;
@@ -14,6 +14,23 @@ public class Game {
     }
 
     // getters
+    public Player getPlayer(int index){
+        return _playerArray[index];
+    }
+    public boolean addPlayer(int index){
+        try{
+            _playerArray[index] = new Player(null,0,0,0,0);
+            return true;
+        }
+        catch (Exception error){
+            System.out.println("An error occufred whilst creating a new player: " + error);
+            return false;
+        }
+
+    }
+    public Player[] getPlayerArray(){
+        return _playerArray;
+    }
     public int getTurnsPlayed(){
         return _turnsPlayed;
     }
@@ -55,8 +72,10 @@ public class Game {
     public void initilisePlayers() {
           // ONBOARD 2X NEW PLAYERS TO THE GAME 
         //[PLAYERS will be able to load progress through the onboarding over there,]
-        playerArray[0] = new Player(null, 0, 0, 0, 0);  //using placeholder data until the actual data is loaded/created
-        playerArray[1] = new Player(null,0,0,0,0);
+        // playerArray[0] = new Player(null, 0, 0, 0, 0);  //using placeholder data until the actual data is loaded/created
+        // playerArray[1] = new Player(null,0,0,0,0);
+        this.addPlayer(0);
+        this.addPlayer(1);
 
     }
     public void initiliseGameGrid() { //initilises each square to be blank inside of the game
@@ -86,7 +105,7 @@ public class Game {
 
     public boolean checkForWin() {
         // checks for a win after a move has been made
-        String currentPlayerSymbol = playerArray[getCurrentPlayerIndex()].getPlayerSymbol();
+        String currentPlayerSymbol = getPlayer(getCurrentPlayerIndex()).getPlayerSymbol();
         boolean hasPlayerWon = false;
         for (int index = 0; index<=2; index++) {
             // check for a horizontal win
@@ -124,32 +143,34 @@ public class Game {
     public boolean checkIfMoveIsAllowed(int row, int col) {
         // checks if a move is allowed to be made
         try {
-             if (row < 0 || row > 2 || col < 0 || col > 2) {
+            if (row < 0 || row > 2 || col < 0 || col > 2) {
                 System.out.println("The row and column you have entered is not valid, please enter a row and column between 0-2");
                 return false;
             
-             }
-             else {
+            }
+            else {
                 String getCurrentPlace = gameGrid[row][col];
                 if (getCurrentPlace == " ") {
                     return true;
                 }
+
                 else {
                     return false;
                 }
-                   
-
-                
-                catch (Exception e){
-                System.out.println("An error occured whilst determining if the move is allowed: " + e);
-                return false;
-                }
             }
+        }      
+                
+        catch (Exception e){
+            System.out.println("An error occured whilst determining if the move is allowed: " + e);
+            return false;
+        }
+            
             
         
         
 
     }
+    
 
     public void initiliseNextTurn() {
         //gets the game ready for the next turn
@@ -184,8 +205,8 @@ public class Game {
             else
                 isInputValid = true;
         }
-        gameGrid[rowInput][colInput] = playerArray[currentPlayerIndex].getPlayerSymbol();
-        System.out.println(playerArray[currentPlayerIndex].getPlayerName() + "Succesfully placed your symbol at the position indicated.");
+        gameGrid[rowInput][colInput] = getPlayer(getCurrentPlayerIndex()).getPlayerSymbol();
+        System.out.println(getPlayer(getCurrentPlayerIndex()).getPlayerName() + "Succesfully placed your symbol at the position indicated.");
         boolean hasPlayerWon = checkForWin();
         if (hasPlayerWon == true){
             winningCeromony();
@@ -204,11 +225,11 @@ public class Game {
             System.out.println("The game has ended in a draw. There is no winner/");
         }
         else {
-            System.out.println("Congrats " + playerArray[getCurrentPlayerIndex()].getPlayerName() + " you have won the game of noughts and crosses!");
-            playerArray[getCurrentPlayerIndex()].incrementPlayerWins();
+            System.out.println("Congrats " + getPlayer(getCurrentPlayerIndex()).getPlayerName() + " you have won the game of noughts and crosses!");
+            getPlayer(getCurrentPlayerIndex()).incrementPlayerWins();
         }
         // increment stats for players
-        for (Player gamePlayer: playerArray){
+        for (Player gamePlayer: getPlayerArray()){
             gamePlayer.incrementPlayerMatches();
             gamePlayer.addPlayerCoins(5);
             gamePlayer.addPlayerXP(5);
@@ -228,7 +249,7 @@ public class Game {
             debugMsgWrite("Error", "An Error occured whilst trying to change the player in the game");
         }
 
-        System.out.println("It's now " + playerArray[getCurrentPlayerIndex()].getPlayerName() + "'s turn") ;
+        System.out.println("It's now " + getPlayer(getCurrentPlayerIndex()).getPlayerName() + "'s turn") ;
     }
 
     public void debugMsgWrite(String type, String message) {
@@ -244,6 +265,16 @@ public class Game {
         else {
             System.out.println("[MESSAGE] " + message);
         }
+    }
+
+    public boolean checkIfSymbolAllowed(String symbol) {
+        boolean isSymbolAllowed = true;
+        for (Player thisplayer : getPlayerArray())
+            if (thisplayer.getPlayerSymbol() == symbol) {
+                isSymbolAllowed = false;
+            }
+        return isSymbolAllowed;
+
     }
 }
 

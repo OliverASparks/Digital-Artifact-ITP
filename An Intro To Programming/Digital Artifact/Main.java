@@ -30,6 +30,9 @@ public class Main {
         _gameIndex = index;
         return _gameIndex;
     }
+    public ArrayList getGameArray(){
+        return _gameArray;
+    }
 
     public void askForNextGame(){
         try {

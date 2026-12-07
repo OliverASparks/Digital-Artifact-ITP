@@ -14,8 +14,12 @@ public class Player {
     private int _playerXP;
     private int _playerCoinCount;
     private ArrayList<String> playerInventory= new ArrayList<String>();
-
+    private ArrayList<Game> _associatedGameSession = new ArrayList<Game>();
     ///
+    /// 
+    public Player(ArrayList ThisGame){
+        _associatedGameSession = ThisGame;
+    }
     public void main(String[] args) {
         
         
@@ -53,7 +57,7 @@ public class Player {
             symbolEntered = inputScanner.nextLine();
            
             
-        } while (!checkIfSymbolAllowed(symbolEntered, playerArray));
+        } while (!thisGame.checkIfSymbolAllowed(symbolEntered));
         this._playerSymbol = symbolEntered;
         
         
@@ -136,15 +140,7 @@ public class Player {
         System.out.println("Placeholder");
     }
 
-    public boolean checkIfSymbolAllowed(String symbol, Player[] playerArray) {
-        boolean isSymbolAllowed = true;
-        for (Player thisplayer : playerArray)
-            if (thisplayer._playerSymbol == symbol) {
-                isSymbolAllowed = false;
-            }
-        return isSymbolAllowed;
-
-    }
+    
     public void showPlayerStats(){
         System.out.println("Name:" + getPlayerName() + "\n GamesPlayed: " + getPlayerMatches() + "\n  Player Wins:" + getPlayerWins() + "\n Player XP: " + getPlayerXP() + "\n Coin Count:" + getCurrentCoinAmount());
     
