@@ -7,7 +7,8 @@ public class Main {
     public static void main(String[] args) {
        Main menu = new Main();
         menu.addGame();
-        menu.askForNextGame();
+        System.out.println("Game Complete. Returning to the main menu.....");
+        menu.Menu();
 
     }
      public void displayGameMenu(){
@@ -16,6 +17,10 @@ public class Main {
 
     public boolean addGame(){
         _gameArray.add(new Game());
+        return true;
+    }
+    public boolean destroyGame(Game game){
+        _gameArray.remove(game);
         return true;
     }
     public int getGameIndex(){
@@ -34,17 +39,19 @@ public class Main {
         return _gameArray;
     }
 
-    public void askForNextGame(){
+    public void Menu(){
         try {
-            System.out.println("Would you like to start a new game? please enter 1 to start a new game, or 2 to return to the menu or 3 to quit the application");
+            System.out.println("Welcome to the digital artifact: noughts and crosses. Please choose a option" + "\n" + "1) Start a new game" + "\n" + "2) Enter the shop" + "\n" + "3) View Statistics" + "\n" + "9) Quit Application");
             Scanner inputScanner = new Scanner(System.in);
             int menuInput = inputScanner.nextInt();
             if (menuInput == 1) {
                 addGame();
             }
             else if (menuInput == 2) {
-                
-
+                Shop();
+            }
+            else if (menuInput == 3) {
+                Shop();
             }
             else {
                 System.out.println("The application will now exit. Thank you for playing!");
@@ -55,6 +62,10 @@ public class Main {
             System.out.println("Invalid input, the application will now exit. Thank you for playing!");
             System.exit(0);
         }
+    }
+
+    public void Shop(){
+        
     }
 
 

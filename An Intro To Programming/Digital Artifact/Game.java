@@ -1,4 +1,6 @@
 import java.util.Scanner;
+import java.util.List;
+import java.util.ArrayList;
 public class Game {
     String[][] gameGrid = new String[3][3]; // initilise the game grid, using a 3D ARRAY in form of row, col
     private Player _playerArray[] = new Player[2]; // initilise the player array, using a 1D ARRAY in form of player index
@@ -6,8 +8,9 @@ public class Game {
     int gameIndex;
     private int _turnsPlayed;
     private String _gameStatus = "in_progress";
+    private List<String> _usedSymbols = new ArrayList<>();
     Scanner inputScanner = new Scanner(System.in);
- 
+    
     public Game(){
         System.out.println("A new game has been created!");
         initiliseGame();
@@ -19,7 +22,7 @@ public class Game {
     }
     public boolean addPlayer(int index){
         try{
-            _playerArray[index] = new Player(null,0,0,0,0);
+            _playerArray[index] = new Player(null,0,0,0,0, this.getUsedSymbols());
             return true;
         }
         catch (Exception error){
@@ -28,14 +31,30 @@ public class Game {
         }
 
     }
+    public List<String> getUsedSymbols(){
+        return _usedSymbols;
+    }
     public Player[] getPlayerArray(){
         return _playerArray;
     }
+    
     public int getTurnsPlayed(){
         return _turnsPlayed;
     }
     public String getGameStatus(){
         return _gameStatus;
+    }
+    public boolean addUsedSymbol(String symbol){
+        try{
+            _usedSymbols.add(symbol);
+            return true;
+        }
+        catch (Exception e){
+            System.out.println("An error occured whilst adding a symbol: " + e);
+            return false;
+        }
+        
+        
     }
 
     // setters

@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
+import java.util.List;
 public class Player {
     /// initilise player OOP Properties
     
@@ -13,13 +14,17 @@ public class Player {
     private int _playerWins;
     private int _playerXP;
     private int _playerCoinCount;
+    private Game _currentGame;
+    private List<String> _usedSymbols = new ArrayList<>();
+
     private ArrayList<String> playerInventory= new ArrayList<String>();
-    private ArrayList<Game> _associatedGameSession = new ArrayList<Game>();
+   
     ///
     /// 
-    public Player(ArrayList ThisGame){
-        _associatedGameSession = ThisGame;
+    public Player(){
+        
     }
+    
     public void main(String[] args) {
         
         
@@ -29,19 +34,29 @@ public class Player {
         System.out.println("Hello and welcome to the noughts and crosses game. Let's customise your experience here");
         System.out.println("--------------------------------------------------------------");
         Boolean isOnboardingModeValid = false;
-        while (isOnboardingModeValid == false) {
-        System.out.println("Would you like to " + "\n" + " 1) load a player profile " + "\n" + "2) create a new player");
-        String onboardMode = inputScanner.nextLine();
+        do {
+           
+            try{
+                System.out.println("Would you like to " + "\n" + "1) create a player " + "\n" + "2) laod a player from save");
+                int onboardMode = inputScanner.nextInt();
 
-        if (onboardMode.equals(1) ) {
-            this.OnboardNewPlayer();
-        }
-        else if (onboardMode.equals(2)) {
-            this.LoadPlayer();
+                if (onboardMode == 1) {
+                    this.OnboardNewPlayer();
+                    break;
+                }
+                else if (onboardMode == 2) {
+                    loadPlayerSaveData(this);
+                    break;
 
-        }
-        
-        }
+                }
+            
+            
+            }
+            catch (Exception ex) {
+                System.out.println("Sorry, thats not a valid input, please try again." + ex);
+            }
+            } while (isOnboardingModeValid == false);
+            
     }
     ///
     
@@ -57,8 +72,9 @@ public class Player {
             symbolEntered = inputScanner.nextLine();
            
             
-        } while (!thisGame.checkIfSymbolAllowed(symbolEntered));
+        } while (!_currentGame.getUsedSymbols().contains(symbolEntered));
         this._playerSymbol = symbolEntered;
+        
         
         
         System.out.println("Thank you! We have succesfully onboarded you to the game, " + PlayerName);  // summary msg
@@ -106,6 +122,7 @@ public class Player {
         _playerXP = xp;
     }
     
+    
     public int incrementPlayerWins(){
         _playerWins = _playerWins + 1;
         return _playerWins;
@@ -124,12 +141,14 @@ public class Player {
         return _playerCoinCount;
     }
     
-    public Player(String playerSymbol, int playerMatches, int playerWins, int playerXP, int playerCoinCount ) { //initilise player constructor, via private vars at top
+    public Player(String playerSymbol, int playerMatches, int playerWins, int playerXP, int playerCoinCount, List usedSymbols ) { //initilise player constructor, via private vars at top
         this._playerSymbol = playerSymbol;
         this._playerMatches = playerMatches;
         this._playerWins = playerWins;
         this._playerXP = playerXP;
         this._playerCoinCount =playerCoinCount;
+        this._usedSymbols = usedSymbols;
+        main(null);
     }
     public void returnStats() {
         // returns the players stats
@@ -166,36 +185,42 @@ public class Player {
 
     public boolean loadPlayerSaveData(Player currentPlayer){ // responible for loading data from save files.
         Scanner inputScanner = new Scanner(System.in);
-        System.out.println("Please enter the location of the text file to load");
-        String fileSaveLocation = inputScanner.nextLine();
-    
-        File myFile = new File(fileSaveLocation);
-        int currentLineCount = 0;
-        try (Scanner myFileReader = new Scanner(myFile)) {
-            while (myFileReader.hasNextLine()) {
-                int data = myFileReader.nextInt();
-                if (currentLineCount == 0) {
-                    String stringReader = myFileReader.nextLine();
-                    currentPlayer.setPlayerName(stringReader);
+        try {
+            System.out.println("Please enter the location of the text file to load");
+            String fileSaveLocation = inputScanner.nextLine();
+        
+            File myFile = new File(fileSaveLocation);
+            int currentLineCount = 0;
+            try (Scanner myFileReader = new Scanner(myFile)) {
+                while (myFileReader.hasNextLine()) {
+                    int data = myFileReader.nextInt();
+                    if (currentLineCount == 0) {
+                        String stringReader = myFileReader.nextLine();
+                        currentPlayer.setPlayerName(stringReader);
+                    }
+                    if (currentLineCount == 1){
+                        currentPlayer.setPlayerMatches(data);
+                    }
+                    else if (currentLineCount == 2){
+                        currentPlayer.setPlayerWins(data);
+                    }
+                    else if (currentLineCount == 3){
+                        currentPlayer.setXP(data);
+                    }
+                    else if (currentLineCount == 4) {
+                        currentPlayer.setCurrentCoinAmount(data);
+                    }
                 }
-                if (currentLineCount == 1){
-                    currentPlayer.setPlayerMatches(data);
-                }
-                else if (currentLineCount == 2){
-                    currentPlayer.setPlayerWins(data);
-                }
-                else if (currentLineCount == 3){
-                    currentPlayer.setXP(data);
-                }
-                else if (currentLineCount == 4) {
-                    currentPlayer.setCurrentCoinAmount(data);
-                }
+                return true;
             }
-            return true;
-        }
 
+            catch (Exception e){
+                System.out.println("An error occured whilst reading players's save file data:" + e);
+                return false;
+            }
+        }
         catch (Exception e){
-            System.out.println("An error occured whilst reading players's save file data:" + e);
+            System.out.println("That is not a valid file location - please try again....");
             return false;
         }
 
@@ -205,5 +230,4 @@ public class Player {
         
 
 }
-
 
