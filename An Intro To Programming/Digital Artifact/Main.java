@@ -13,9 +13,6 @@ public class Main {
        menu.Menu(inputScanner);
 
     }
-     public void displayGameMenu(){
-        System.out.println("Welcome to the game players!");
-    }
 
     public boolean addGame(Scanner inputScanner){
         Game game = new Game(inputScanner , players);
@@ -45,7 +42,7 @@ public class Main {
 
     public void Menu(Scanner inputScanner){
         while (true) {
-            System.out.println("Welcome to the digital artifact: noughts and crosses. Please choose a option" + "\n" + "1) Start a new game" + "\n" + "2) Enter the shop" + "\n" + "3) View Statistics" + "\n" + "9) Quit Application");
+            System.out.println("Welcome to the digital artifact: noughts and crosses. Please choose a option" + "\n" + "1) Start a new game" + "\n" + "2) Enter the shop" + "\n" + "3) View Statistics" + "\n" + "4) View Player Trophies" + "\n" + "9) Quit Application");
 
             int menuInput;
             try {
@@ -62,10 +59,13 @@ public class Main {
                 addGame(inputScanner);
             }
             else if (menuInput == 2) {
-                Shop();
+                Shop(inputScanner);
             }
             else if (menuInput == 3) {
                 viewStatistics();
+            }
+            else if (menuInput == 4) {
+                viewPlayerTrophies();
             }
             else if (menuInput == 9) {
                 System.out.println("The application will now exit. Thank you for playing!");
@@ -81,17 +81,74 @@ public class Main {
     }
 
     public void viewStatistics(){
+        System.out.println("VIEWING PLAYER STATISTICS");
         for (Player thisPlayer : players){
             System.out.println("--------------" + thisPlayer.getPlayerName() + "--------------");
             System.out.println("Player Name: " + thisPlayer.getPlayerName() + "\n" + "Player Symbol: " + thisPlayer.getPlayerSymbol() + "\n" + "Player Wins: " + thisPlayer.getPlayerWins() + "\n" + "Player Matches Played: " + thisPlayer.getPlayerMatches() + "\n" + "Player XP: " + thisPlayer.getPlayerXP() + "\n" + "Current Coin Amount: " + thisPlayer.getCurrentCoinAmount());
             System.out.println("----------------------------------------------------");
         }
     }
-
-    public void Shop(){
-        
+    public void viewPlayerTrophies(){
+        System.out.println("VIEWING PLAYER TROPHIES");
+        for (Player thisPlayer : players){
+            System.out.println("--------------" + thisPlayer.getPlayerName() + "--------------");
+            for (String trophy : thisPlayer.getPlayerInventory()){
+                System.out.println(trophy);
+            }
+            System.out.println("----------------------------------------------------");
+        }
     }
-
+    public void Shop(Scanner inputScanner){
+        System.out.println("Welcome to the shop. Please enter the number of the item you wish to buy/equip. Enter 0 to exit the shop.");
+        System.out.println("------------------------------------NAME TAGS--------------------------------");
+        System.out.println("1) 'VIP Name Tag' - 100 coins");
+        System.out.println("------------------------------------Trophy Collectables--------------------------------");
+        System.out.println("2) 'Bronze Trophy' - 50 coins" + "\n" + "3) 'Silver Trophy' - 100 coins" + "\n" + "4) 'Gold Trophy' - 150 coins");
+        System.out.println("------------------------------------------------------------------------------------");
+        System.out.println("Please enter the number of the item you wish to buy/equip. Enter 0 to exit the shop.");
+        try {
+            int shopChoice = inputScanner.nextInt();
+            shopTransaction(shopChoice, inputScanner);
+        
+        } 
+        catch (Exception e) {
+            System.out.println("Sorry an unexpected error occured whilst processing your shop transaction: " + e);
+        }
+    }
+    public void shopTransaction(int shopChoice, Scanner inputScanner){
+        boolean isTransSuccessful = false;
+        boolean isPlayerCorrect = false;
+        while (isPlayerCorrect == false) {
+            System.out.println("Please enter the name of the player of whom wishes to buy this item");
+            String playerName = inputScanner.nextLine();
+            for (Player thisPlayer : players){
+                if (thisPlayer.getPlayerName().equals(playerName)){
+                    isPlayerCorrect = true;
+                    switch (shopChoice) {
+                        case 1:
+                            if (thisPlayer.hasSufficientCoins(100)){
+                                thisPlayer.setPlayerName(thisPlayer.getPlayerName() + " [VIP]");
+                            }
+                            break;
+                        case 2:
+                            if (thisPlayer.hasSufficientCoins(50)){
+                                thisPlayer.addToPlayerInventory("🥉 Bronze Trophy");
+                            }
+                            break;
+                        case 3:
+                            if (thisPlayer.hasSufficientCoins(100))
+                                thisPlayer.addToPlayerInventory("🥈 Silver Trophy");
+                            break;
+                        case 4:
+                            if (thisPlayer.hasSufficientCoins(150))
+                                thisPlayer.addToPlayerInventory("🥇 Gold Trophy");
+                                              
+                    }
+                }
+            }
+        }
+    
+    }
 
 
 

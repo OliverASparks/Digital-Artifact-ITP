@@ -59,12 +59,27 @@ public class Player {
     private boolean OnboardNewPlayer(Scanner inputScanner) {
         String Symbol = "";
         String symbolEntered = "";
-        System.out.println("Hello New Player: What is your name? "); // asks user for first na,e
-        String PlayerName = inputScanner.nextLine();
-        this._playerName = PlayerName;
+        boolean isPlayerNameValid = false;
+        String playerName = "";
+        System.out.println("Hello New Player: What is your name? "); // asks user for first name
+        while (isPlayerNameValid == false) {
+            playerName = inputScanner.nextLine();
+            if (playerName.trim().isEmpty()) {
+                System.out.println("Invalid name. Please try again.");
+            }
+            else if (playerName.contains("[")) {
+                System.out.println("Invalid name. Please try again.");
+            }
+            else {
+                this._playerName = playerName;
+                isPlayerNameValid = true;
+            }
+        }
+        
         do {
-            System.out.println("Welcome " + PlayerName + ", what symbol would you like to play as ? "); // asks user for surname
+            System.out.println("Welcome " + playerName + ", what symbol would you like to play as ? "); // asks user for surname
             symbolEntered = inputScanner.nextLine();
+            symbolEntered.toLowerCase();
            
             
         } while (symbolEntered.length() != 1 || _usedSymbols.contains(symbolEntered));
@@ -72,8 +87,8 @@ public class Player {
         _usedSymbols.add(symbolEntered);
         
         
-        
-        System.out.println("Thank you! We have succesfully onboarded you to the game, " + PlayerName);  // summary msg
+        addToPlayerInventory("☕ Cup of Tea");
+        System.out.println("Thank you! We have succesfully onboarded you to the game, " + playerName);  // summary msg
         return true;
     }
     private static void LoadPlayer() {
@@ -99,6 +114,9 @@ public class Player {
     public int getPlayerXP() { // returns the players XP
         return this._playerXP;
     }
+    public List<String> getPlayerInventory(){
+        return this.playerInventory;
+    }
     public void setPlayerSymbol(String symbol){
         _playerSymbol = symbol;
     }
@@ -117,6 +135,11 @@ public class Player {
     public void setXP(int xp){
         _playerXP = xp;
     }
+    public boolean addToPlayerInventory(String itemName){
+        playerInventory.add(itemName);
+        return true;
+    }
+   
     
     
     public int incrementPlayerWins(){
@@ -160,20 +183,25 @@ public class Player {
         System.out.println("Name:" + getPlayerName() + "\n GamesPlayed: " + getPlayerMatches() + "\n  Player Wins:" + getPlayerWins() + "\n Player XP: " + getPlayerXP() + "\n Coin Count:" + getCurrentCoinAmount());
     
     }
-    public boolean writePlayerSaveData(Player Currentplayer){ // writes the players data to a save txt file at the end of the game.
+    public boolean writePlayerSaveData(Player currentPlayer){ // writes the players data to a save txt file at the end of the game.
         try {
-            String fileName = Currentplayer.getPlayerName() + ".txt"; 
+            String fileName = currentPlayer.getPlayerName() + ".txt"; 
             FileWriter playerSaveWriter = new FileWriter(fileName);
             
-            playerSaveWriter.write(Integer.toString(Currentplayer.getPlayerMatches()));
+            playerSaveWriter.write(Integer.toString(currentPlayer.getPlayerMatches()));
             playerSaveWriter.write(System.lineSeparator());
-            playerSaveWriter.write(Integer.toString(Currentplayer.getPlayerWins()));
+            playerSaveWriter.write(Integer.toString(currentPlayer.getPlayerWins()));
             playerSaveWriter.write(System.lineSeparator());
-            playerSaveWriter.write(Integer.toString(Currentplayer.getPlayerXP()));
+            playerSaveWriter.write(Integer.toString(currentPlayer.getPlayerXP()));
             playerSaveWriter.write(System.lineSeparator());
-            playerSaveWriter.write(Integer.toString(Currentplayer.getCurrentCoinAmount()));
+            playerSaveWriter.write(Integer.toString(currentPlayer.getCurrentCoinAmount()));
             playerSaveWriter.write(System.lineSeparator());
-            playerSaveWriter.write(Currentplayer.getPlayerSymbol());
+            playerSaveWriter.write(currentPlayer.getPlayerSymbol());
+            playerSaveWriter.write(System.lineSeparator());
+            for (String item : currentPlayer.getPlayerInventory()){
+                playerSaveWriter.write(item);
+                playerSaveWriter.write(System.lineSeparator());
+            }
             playerSaveWriter.close();
             return true;
         }
@@ -226,6 +254,10 @@ public class Player {
                             _usedSymbols.add(symbolEntered);
                         }
                     }
+                    else if (currentLineCount >= 5) {
+                        currentPlayer.addToPlayerInventory(data);
+                        
+                    }
                     currentLineCount++;
                 }
                 System.out.println("Success " + currentPlayer.getPlayerName() + "', your save data has been loaded into the game successfully.");
@@ -243,6 +275,17 @@ public class Player {
             return false;
         }
 
+    }
+
+    public boolean hasSufficientCoins(int coins){
+        if (this._playerCoinCount >= coins){
+            _playerCoinCount = _playerCoinCount - coins;
+            return true;
+        }
+        else {
+            System.out.println("Sorry, you do not have enough coins to purchase this item. You currently have " + this._playerCoinCount + " coins, and" +coins + " are required to complete this transaction."); 
+            return false;   
+        }
     }
 
         
