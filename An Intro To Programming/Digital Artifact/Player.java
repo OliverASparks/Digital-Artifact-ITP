@@ -25,27 +25,23 @@ public class Player {
         
     }
     
-    public void main(String[] args) {
-        
-        
-   
-   
-       Scanner inputScanner = new Scanner(System.in); // creates a new scanner
+    public void onboard(Scanner inputScanner) {
         System.out.println("Hello and welcome to the noughts and crosses game. Let's customise your experience here");
         System.out.println("--------------------------------------------------------------");
         Boolean isOnboardingModeValid = false;
         do {
            
             try{
-                System.out.println("Would you like to " + "\n" + "1) create a player " + "\n" + "2) laod a player from save");
+                System.out.println("Would you like to " + "\n" + "1) create a player " + "\n" + "2) Load a player from save");
                 int onboardMode = inputScanner.nextInt();
+                inputScanner.nextLine();
 
                 if (onboardMode == 1) {
-                    this.OnboardNewPlayer();
+                    this.OnboardNewPlayer(inputScanner);
                     break;
                 }
                 else if (onboardMode == 2) {
-                    loadPlayerSaveData(this);
+                    loadPlayerSaveData(this, inputScanner);
                     break;
 
                 }
@@ -60,20 +56,20 @@ public class Player {
     }
     ///
     
-    private boolean OnboardNewPlayer() {
-        
-        Scanner inputScanner = new Scanner(System.in); // creates a new scanner
+    private boolean OnboardNewPlayer(Scanner inputScanner) {
         String Symbol = "";
         String symbolEntered = "";
         System.out.println("Hello New Player: What is your name? "); // asks user for first na,e
         String PlayerName = inputScanner.nextLine();
+        this._playerName = PlayerName;
         do {
             System.out.println("Welcome " + PlayerName + ", what symbol would you like to play as ? "); // asks user for surname
             symbolEntered = inputScanner.nextLine();
            
             
-        } while (!_currentGame.getUsedSymbols().contains(symbolEntered));
+        } while (symbolEntered.length() != 1 || _usedSymbols.contains(symbolEntered));
         this._playerSymbol = symbolEntered;
+        _usedSymbols.add(symbolEntered);
         
         
         
@@ -148,7 +144,7 @@ public class Player {
         this._playerXP = playerXP;
         this._playerCoinCount =playerCoinCount;
         this._usedSymbols = usedSymbols;
-        main(null);
+        
     }
     public void returnStats() {
         // returns the players stats
@@ -168,11 +164,16 @@ public class Player {
         try {
             String fileName = Currentplayer.getPlayerName() + ".txt"; 
             FileWriter playerSaveWriter = new FileWriter(fileName);
-            playerSaveWriter.write(Currentplayer.getPlayerName());
-            playerSaveWriter.write(Currentplayer.getPlayerMatches());
-            playerSaveWriter.write(Currentplayer.getPlayerWins());
-            playerSaveWriter.write(Currentplayer.getPlayerXP());
-            playerSaveWriter.write(Currentplayer.getCurrentCoinAmount());
+            
+            playerSaveWriter.write(Integer.toString(Currentplayer.getPlayerMatches()));
+            playerSaveWriter.write(System.lineSeparator());
+            playerSaveWriter.write(Integer.toString(Currentplayer.getPlayerWins()));
+            playerSaveWriter.write(System.lineSeparator());
+            playerSaveWriter.write(Integer.toString(Currentplayer.getPlayerXP()));
+            playerSaveWriter.write(System.lineSeparator());
+            playerSaveWriter.write(Integer.toString(Currentplayer.getCurrentCoinAmount()));
+            playerSaveWriter.write(System.lineSeparator());
+            playerSaveWriter.write(Currentplayer.getPlayerSymbol());
             playerSaveWriter.close();
             return true;
         }
@@ -183,35 +184,53 @@ public class Player {
 
     }
 
-    public boolean loadPlayerSaveData(Player currentPlayer){ // responible for loading data from save files.
-        Scanner inputScanner = new Scanner(System.in);
+    public boolean loadPlayerSaveData(Player currentPlayer, Scanner inputScanner){ // responible for loading data from save files.
         try {
-            System.out.println("Please enter the location of the text file to load");
+            System.out.println("Please enter the name of the player you wish to load:");
             String fileSaveLocation = inputScanner.nextLine();
+            currentPlayer.setPlayerName(fileSaveLocation);
+            fileSaveLocation = fileSaveLocation + ".txt";
         
+
             File myFile = new File(fileSaveLocation);
             int currentLineCount = 0;
             try (Scanner myFileReader = new Scanner(myFile)) {
                 while (myFileReader.hasNextLine()) {
-                    int data = myFileReader.nextInt();
-                    if (currentLineCount == 0) {
-                        String stringReader = myFileReader.nextLine();
-                        currentPlayer.setPlayerName(stringReader);
+                    String data = myFileReader.nextLine();
+                    
+                    if (currentLineCount == 0){
+                        currentPlayer.setPlayerMatches(Integer.parseInt(data));
                     }
-                    if (currentLineCount == 1){
-                        currentPlayer.setPlayerMatches(data);
+                    else if (currentLineCount == 1){
+                        currentPlayer.setPlayerWins(Integer.parseInt(data));
                     }
                     else if (currentLineCount == 2){
-                        currentPlayer.setPlayerWins(data);
+                        currentPlayer.setXP(Integer.parseInt(data));
                     }
-                    else if (currentLineCount == 3){
-                        currentPlayer.setXP(data);
+                    else if (currentLineCount == 3) {
+                        currentPlayer.setCurrentCoinAmount(Integer.parseInt(data));
                     }
                     else if (currentLineCount == 4) {
-                        currentPlayer.setCurrentCoinAmount(data);
+                        String symbolFound = data;
+                        if (symbolFound.length() == 1 && !_usedSymbols.contains(symbolFound)) {
+                            currentPlayer.setPlayerSymbol(symbolFound);
+                            _usedSymbols.add(symbolFound);
+                        }
+                        else {
+                            String symbolEntered = "";
+                            do {
+                                System.out.println("The symbol in the save file is invalid or has already been used, please enter a new symbol to use for this player: ");
+                                symbolEntered = inputScanner.nextLine();
+                            } while (symbolEntered.length() != 1 || _usedSymbols.contains(symbolEntered));
+                            currentPlayer.setPlayerSymbol(symbolEntered);
+                            _usedSymbols.add(symbolEntered);
+                        }
                     }
+                    currentLineCount++;
                 }
+                System.out.println("Success " + currentPlayer.getPlayerName() + "', your save data has been loaded into the game successfully.");
                 return true;
+                
             }
 
             catch (Exception e){

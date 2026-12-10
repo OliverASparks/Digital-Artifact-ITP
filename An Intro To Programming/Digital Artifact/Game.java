@@ -6,14 +6,15 @@ public class Game {
     private Player _playerArray[] = new Player[2]; // initilise the player array, using a 1D ARRAY in form of player index
     private int currentPlayerIndex = 0; 
     int gameIndex;
-    private int _turnsPlayed;
+    private int _turnsPlayed = 1;
     private String _gameStatus = "in_progress";
     private List<String> _usedSymbols = new ArrayList<>();
-    Scanner inputScanner = new Scanner(System.in);
+    private Scanner inputScanner;
     
-    public Game(){
+    public Game(Scanner inputScanner, Player[] players) {
+        this.inputScanner = inputScanner;
         System.out.println("A new game has been created!");
-        initiliseGame();
+        initiliseGame(players);
     }
 
     // getters
@@ -22,7 +23,9 @@ public class Game {
     }
     public boolean addPlayer(int index){
         try{
-            _playerArray[index] = new Player(null,0,0,0,0, this.getUsedSymbols());
+            Player player = new Player(null,0,0,0,0, this.getUsedSymbols());
+            _playerArray[index] = player;
+            player.onboard(inputScanner);
             return true;
         }
         catch (Exception error){
@@ -77,10 +80,10 @@ public class Game {
 
   
 
-    public void displayGrid() {  // displays the game grid to the user at the end of each turn
-        System.out.println("  |  1   | 2    | 3 ");
+        public void displayGrid() {  // displays the game grid to the user at the end of each turn
+        System.out.println("  |  0   | 1    | 2 ");
         for (int row = 0; row<=2; row++) {
-            System.out.print((row + 1));
+            System.out.print((row ));
             for (int column = 0; column <=2; column++) {
                 System.out.print(" | " + gameGrid[row][column] + "   ");
             }
@@ -107,8 +110,18 @@ public class Game {
             
         }
     }
-    public void initiliseGame() { // MAIN CLASS - SETS UP THE GAME FOR PLAYING 
-        initilisePlayers();
+    public void initiliseGame(Player[] players) { // MAIN CLASS - SETS UP THE GAME FOR PLAYING 
+        
+        if (players == null){
+
+          
+            initilisePlayers();
+        }
+        else {
+            _playerArray = players;
+            System.out.println("loading players from the previous game....");
+        }
+        
         // Initilise the game grid
         initiliseGameGrid();
         //Onboard new players
@@ -117,10 +130,10 @@ public class Game {
         while (getGameStatus().equals("in_progress")) {
             playTurn();
         }
-       
-
-
     }
+    
+
+    
 
     public boolean checkForWin() {
         // checks for a win after a move has been made
@@ -212,10 +225,12 @@ public class Game {
         int rowInput = 0;
         int colInput = 0;
         while (isInputValid == false) {
+            try { 
             System.out.println("Please enter the row of the square you would like to place at: ");
             rowInput = inputScanner.nextInt();
             System.out.println("Please enter the col of the square you wish to place at: ");
             colInput = inputScanner.nextInt();
+            
            
             isInputValid = checkIfMoveIsAllowed(rowInput, colInput);
             if (isInputValid.equals(false)) {
@@ -223,17 +238,27 @@ public class Game {
             }
             else
                 isInputValid = true;
-        }
+        
         gameGrid[rowInput][colInput] = getPlayer(getCurrentPlayerIndex()).getPlayerSymbol();
         System.out.println(getPlayer(getCurrentPlayerIndex()).getPlayerName() + "Succesfully placed your symbol at the position indicated.");
         boolean hasPlayerWon = checkForWin();
         if (hasPlayerWon == true){
+            displayGrid();
             winningCeromony();
+            return;
         }
         // finish the players turn, and move on.
         incrementTurnsPlayed();
         changeTurn();
         displayGrid();
+        
+         }
+         catch (Exception e) {
+            inputScanner.nextLine();
+            System.out.println("Sorry, that was not a valid input, please enter a number between 0-2 for the row and column of the square you would like to place at");
+            continue;
+        }
+      }        
 
 
     }
