@@ -16,7 +16,7 @@ public class GameTest {
     }
 
     private Game createGame(){
-        String playerMoves = "0\n0\n" + "0\n0\n" +  "0\n1\n" +  "0\n2\n" +  "1\n0\n" +  "1\n1\n" +  "1\n2\n" +  "2\n0\n" +  "2\n1\n" +  "2\n0\n2" ;
+        String playerMoves =  "0\n0\n" +  "0\n1\n" +  "0\n2\n" +  "1\n0\n" +  "1\n1\n" +  "1\n2\n" +  "2\n0\n" +  "2\n1\n" +  "2\n0\n2" ;
         Scanner inputScanner = new Scanner(playerMoves);
         return new Game(inputScanner, testPlayers());
     }
@@ -92,9 +92,9 @@ public class GameTest {
         System.out.println(" Testing TC-17 -> Checking vertical winning");
 
         Game game = createGame();
-        game.gameGrid[0][2] = " x ";
-        game.gameGrid[1][2] = " x ";
-        game.gameGrid[2][2] = " x ";
+        game.gameGrid[0][2] = "x";
+        game.gameGrid[1][2] = "x";
+        game.gameGrid[2][2] = "x";
         assertTrue(game.checkForWin());
     }
 
@@ -103,9 +103,9 @@ public class GameTest {
         System.out.println(" Testing TC-18 -> Checking horizontal winning");
 
         Game game = createGame();
-        game.gameGrid[2][0] = " x ";
-        game.gameGrid[2][1] = " x ";
-        game.gameGrid[2][2] = " x ";
+        game.gameGrid[2][0] = "x";
+        game.gameGrid[2][1] = "x";
+        game.gameGrid[2][2] = "x";
         assertTrue(game.checkForWin());
     }
 
@@ -114,9 +114,9 @@ public class GameTest {
         System.out.println(" Testing TC-19 -> Checking diagonal winning");
 
         Game game = createGame();
-        game.gameGrid[0][0] = " x ";
-        game.gameGrid[1][1] = " x ";
-        game.gameGrid[2][2] = " x ";
+        game.gameGrid[0][0] = "x";
+        game.gameGrid[1][1] = "x";
+        game.gameGrid[2][2] = "x";
         assertTrue(game.checkForWin());
     }
 
@@ -125,9 +125,9 @@ public class GameTest {
         System.out.println(" Testing TC-20 -> check end of game display status");
 
         Game game = createGame();
-        game.gameGrid[0][0] = " x ";
-        game.gameGrid[1][1] = " x ";
-        game.gameGrid[2][2] = " x ";
+        game.gameGrid[0][0] = "x";
+        game.gameGrid[1][1] = "x";
+        game.gameGrid[2][2] = "x";
         game.checkForWin();
         assertNotEquals("in_progress", game.getGameStatus());
     }

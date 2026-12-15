@@ -4,39 +4,35 @@ import java.util.Scanner;
 
 public class MainTest {
     
-    private Player[] testPlayers(){
-        Player player1 = new Player();
-        player1.setPlayerName("Oliver");
-        player1.setPlayerSymbol("x");
-        Player player2 = new Player();
-        player2.setPlayerName("Oliver");
-        player2.setPlayerSymbol("o");
-
-        return new Player[]{player1,player2};
+    
+    private Main createMain(){
+        String startingInput =  "1\nOliver\nx\n" + "1\nJon\no\n" + "0\n0\n" +  "0\n1\n" +  "0\n2\n" +  "1\n0\n" +  "1\n1\n" +  "1\n2\n" +  "2\n0\n" +  "2\n1\n" +  "2\n2\n" ;
+        Scanner inputScanner = new Scanner(startingInput);
+        Main main = new Main();
+        main.addGame(inputScanner);
+        return main;
     }
-
-    private Game createGame(){
-        String playerMoves = "0\n0\n" + "0\n0\n" +  "0\n1\n" +  "0\n2\n" +  "1\n0\n" +  "1\n1\n" +  "1\n2\n" +  "2\n0\n" +  "2\n1\n" +  "2\n0\n2"; 
-        Scanner inputScanner = new Scanner(playerMoves);
-        return new Game(inputScanner, testPlayers());
+    private Player[] getPlayers(Main main){
+        Game game = (Game) main.getGameArray().get(0);
+        return game.getPlayerArray();
     }
 
     @Test
-    private testPlayerStats {
+    public void testPlayerStats() {
         System.out.println("Testing TC21 -> Viewing Player statistics");
         Main main = createMain();
-        assertDoesNotThrow(() -> main.viewStatistics);
+        assertDoesNotThrow(() -> main.viewStatistics());
     }
 
     @Test
-    private testPlayerTrophies {
+    public void testPlayerTrophies() {
         System.out.println("Testing TC22 -> Viewing Player trophies");
         Main main = createMain();
-        assertDoesNotThrow(() -> main.viewPlayerTrophies);
+        assertDoesNotThrow(() -> main.viewPlayerTrophies());
     }
 
     @Test
-    private testShopView {
+    public void testShopView() {
         System.out.println("Testing TC23 -> Viewing the shop");
         Main main = createMain();
         Scanner inputScanner = new Scanner("Oliver\n");
@@ -44,10 +40,10 @@ public class MainTest {
     }
 
     @Test
-    private testPlayerShopSelection {
+    public void testPlayerShopSelection() {
         System.out.println("Testing TC24 -> Shop Selection");
         Main main = createMain();
-        Player[] Players = getPlayers(main);
+        Player[] players = getPlayers(main);
         players[0].setCurrentCoinAmount(100);
         Scanner inputScanner = new Scanner("Oliver\n");
         boolean testResult = main.shopTransaction(2, inputScanner);
@@ -57,7 +53,7 @@ public class MainTest {
     }
 
     @Test
-    private testInvalidPlayerShopSelection {
+    public void testInvalidPlayerShopSelection() {
         System.out.println("Testing TC25 -> Invalid Shop Selection");
         Main main = createMain();
         
@@ -68,7 +64,7 @@ public class MainTest {
     }
 
     @Test
-    private testShopExit {
+    public void testShopExit() {
         System.out.println("Testing TC26 -> exiting the shop");
         Main main = createMain();
         
@@ -77,11 +73,11 @@ public class MainTest {
 
         
     }
-
-    private testPlayerShopSelectionInsufficientCoins {
+    @Test
+    public void testPlayerShopSelectionInsufficientCoins() {
         System.out.println("Testing TC27 -> Shop Selection - not enough coins to purchase");
         Main main = createMain();
-        Player[] Players = getPlayers(main);
+        Player[] players = getPlayers(main);
         players[0].setCurrentCoinAmount(25);
         Scanner inputScanner = new Scanner("Oliver\n");
         boolean testResult = main.shopTransaction(4, inputScanner);
@@ -89,11 +85,11 @@ public class MainTest {
         assertEquals(25, players[0].getCurrentCoinAmount());
         
     }
-
-    private testSuccesfulShopTrans {
+    @Test
+    public void testSuccesfulShopTrans() {
         System.out.println("Testing TC28 -> Succesful shop transaction");
         Main main = createMain();
-        Player[] Players = getPlayers(main);
+        Player[] players = getPlayers(main);
         players[0].setCurrentCoinAmount(150);
         Scanner inputScanner = new Scanner("Oliver\n");
         boolean testResult = main.shopTransaction(2, inputScanner);
@@ -103,10 +99,11 @@ public class MainTest {
 
         
     }
-    private testCoinsAdded() {
+    @Test
+    public void testCoinsAdded() {
         System.out.println("Testing TC29 -> Adding Coins");
         Main main = createMain();
-        Player[] Players = getPlayers(main);
+        Player[] players = getPlayers(main);
         players[0].setCurrentCoinAmount(25);
         players[0].addPlayerCoins(25);
         assertEquals(50, players[0].getCurrentCoinAmount());

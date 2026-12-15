@@ -107,7 +107,7 @@ public class Game {
         for (int row = 0; row<=2; row++) { // makes each square blank until a column is added
             
             for (int column = 0; column <=2; column++) {
-                gameGrid[row][column] = " - " ; 
+                gameGrid[row][column] = "-" ; 
             }
             
         }
@@ -242,7 +242,7 @@ public class Game {
             else
                 isInputValid = true; // continue on if an input is valid 
         
-        gameGrid[rowInput][colInput] = " " + getPlayer(getCurrentPlayerIndex()).getPlayerSymbol() + " "; // adds the current players symbol to the location specified if its valid
+        gameGrid[rowInput][colInput] =getPlayer(getCurrentPlayerIndex()).getPlayerSymbol(); // adds the current players symbol to the location specified if its valid
         System.out.println(getPlayer(getCurrentPlayerIndex()).getPlayerName() + "Succesfully placed your symbol at the position indicated.");
         boolean hasPlayerWon = checkForWin(); // at the end of a turn, check if a player has won.
         if (hasPlayerWon == true){ // if a player has won, display the end grid and the winning ceremony.

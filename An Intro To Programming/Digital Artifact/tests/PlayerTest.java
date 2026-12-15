@@ -1,9 +1,10 @@
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 import java.util.Scanner;
-import java.beans.Transient;
 import java.util.ArrayList;
 import java.util.List;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 public class PlayerTest {
 
@@ -49,7 +50,7 @@ public class PlayerTest {
         System.out.println("Testing TC-006: Duplicate player symbol blocks");
         List <String> playerUsedSymbols = new ArrayList<>();
         playerUsedSymbols.add("x");
-        Player player = new Player(null,0,0,0,0, usedSymbols);
+        Player player = new Player(null,0,0,0,0, playerUsedSymbols);
         Scanner inputScanner = new Scanner("1\nOliver\nx\no\n");
         player.onboard(inputScanner);
         assertEquals("o", player.getPlayerSymbol());
@@ -57,14 +58,21 @@ public class PlayerTest {
     @Test
     public void testLoadPlayerSaveData() {
         System.out.println("Testing TC-007: Load Player Save Data");
+        String playerName = "Oliver";
+        Path fileSavePath = playerName + ".txt";
+
+        Files.writeString(fileSavePath, "12\n" + "2\n" + " 450\n" + "60 \n" + "x\n" + "☕ Cup Of Tea \n");
         Player player = new Player();
         Scanner inputScanner = new Scanner("Oliver\n");
-        boolean result = player.loadPlayerSaveData(player, inputScanner);
-        assertTrue(result);
-        assertEquals("Oliver", player.getPlayerName());
+        boolean testResult = player.loadPlayerSaveData(player, inputScanner);
+        assertTrue(testResult);
+        assertEquals("x", player.getPlayerSymbol());
+        assertEquals("450", player.getPlayerXP());
+
+        Files.deleteIfExists(fileSavePath);
     }
    @Test
-   public void testPlayerSymbolAlreadyUsed() { // TO FINISHJ
+   public void testPlayerSymbolAlreadyUsed() { 
         System.out.println("Testing TC-008: Player Symbol Already Used");
         List <String> playerUsedSymbols = new ArrayList<>();
         playerUsedSymbols.add("x");
