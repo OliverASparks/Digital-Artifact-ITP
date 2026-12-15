@@ -109,8 +109,13 @@ public class Main {
         System.out.println("------------------------------------------------------------------------------------");
         System.out.println("Please enter the number of the item you wish to buy/equip. Enter 0 to exit the shop."); // asks a user what they want to buy from the shop.
         try {
-            int shopChoice = inputScanner.nextInt(); //if a user enters a valid shop item, their transacton is processed. We check if they own it already or if they have sufficient coins.
+            int shopChoice = inputScanner.nextInt();
+            if (shopChoice == 0) {
+
+            } 
+            else {//if a user enters a valid shop item, their transacton is processed. We check if they own it already or if they have sufficient coins.
             shopTransaction(shopChoice, inputScanner);
+            }
         
         } 
         catch (Exception e) {

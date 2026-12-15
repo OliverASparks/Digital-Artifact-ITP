@@ -1,15 +1,77 @@
-import java.security.PEMRecord;
-
-import org.junit.jupiter.api.Assertions;
+import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
+import java.util.Scanner;
+import java.beans.Transient;
+import java.util.ArrayList;
+import java.util.List;
 
 public class PlayerTest {
+
     @Test
-    public void testAddPlayerCoins() {
-        System.out.println("TEST TC-029: ADDING PLAYER COINS");
+    public void testPlayerOnboarding() {
+        System.out.println("Testing TC-002: onboarding a new player");
         Player player = new Player();
-        int result = player.addPlayerCoins(10);
-        assertEquals(10, result);
+        Scanner inputScanner = new Scanner("1\nOliver\nx\n");
+        player.onboard(inputScanner);
+        assertEquals("Oliver", player.getPlayerName());
+        assertEquals("x", player.getPlayerSymbol());
+    }
+    @Test
+    public void testPlayerNameBlocking() {
+        System.out.println("Testing TC-003: Player Name Blocking");
+        Player player = new Player();
+        Scanner inputScanner = new Scanner("1\n" + "\n" + "Oliver [VIP]\n" + "Oliver\n" + "x\n");
+        player.onboard(inputScanner);
+        assertNotEquals("", player.getPlayerName());
+        assertNotEquals("Oliver [VIP]", player.getPlayerName());
+        assertEquals("Oliver", player.getPlayerName());
+        
+    }
+    @Test
+    public void testValidPlayerSymbol() { // test players can add symbols to the game
+        System.out.println("Testing TC-004: Player Symbol Blocking");
+        Player player = new Player();
+        Scanner inputScanner = new Scanner("1\nOliver\nx\n");
+        player.onboard(inputScanner);
+        assertEquals("x", player.getPlayerSymbol());
+    }
+    @Test
+    public void testInvalidPlayerSymbol() { // test players cannot enter symbols longer than 1 char
+        System.out.println("Testing TC-005: Invalid Player Symbol Blocking");
+        Player player = new Player();
+        Scanner inputScanner = new Scanner("1\nOliver\nhello world\nx\n");
+        player.onboard(inputScanner);
+        assertNotEquals("hello world", player.getPlayerSymbol());
+        assertEquals("x", player.getPlayerSymbol());
+    }
+    @Test
+    public void testDuplicatePlayerSymbols(){ // test players cannot use the same symbol
+        System.out.println("Testing TC-006: Duplicate player symbol blocks");
+        List <String> playerUsedSymbols = new ArrayList<>();
+        playerUsedSymbols.add("x");
+        Player player = new Player(null,0,0,0,0, usedSymbols);
+        Scanner inputScanner = new Scanner("1\nOliver\nx\no\n");
+        player.onboard(inputScanner);
+        assertEquals("o", player.getPlayerSymbol());
+    }
+    @Test
+    public void testLoadPlayerSaveData() {
+        System.out.println("Testing TC-007: Load Player Save Data");
+        Player player = new Player();
+        Scanner inputScanner = new Scanner("Oliver\n");
+        boolean result = player.loadPlayerSaveData(player, inputScanner);
+        assertTrue(result);
+        assertEquals("Oliver", player.getPlayerName());
+    }
+   @Test
+   public void testPlayerSymbolAlreadyUsed() { // TO FINISHJ
+        System.out.println("Testing TC-008: Player Symbol Already Used");
+        List <String> playerUsedSymbols = new ArrayList<>();
+        playerUsedSymbols.add("x");
+        Player player = new Player(null,0,0,0,0, usedSymbols);
+        Scanner inputScanner = new Scanner("1\nOliver\nx\no\n");
+        player.onboard(inputScanner);
+        assertEquals("o", player.getPlayerSymbol());
     }
 
    

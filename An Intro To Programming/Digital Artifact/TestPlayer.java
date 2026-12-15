@@ -14,7 +14,6 @@ public class TestPlayer {
     private int _playerWins;
     private int _playerXP;
     private int _playerCoinCount;
-    private TestGame _currentGame;
     private List<String> _usedSymbols = new ArrayList<>();
 
     private ArrayList<String> playerInventory= new ArrayList<String>();
