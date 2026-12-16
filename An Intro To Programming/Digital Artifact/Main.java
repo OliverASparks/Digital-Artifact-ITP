@@ -145,14 +145,16 @@ public class Main {
                             }
                             break;
                         case 3:
-                            if (thisPlayer.hasSufficientCoins(100))
+                            if (thisPlayer.hasSufficientCoins(100)) {
                                 thisPlayer.addToPlayerInventory("🥈 Silver Trophy");
-                            isTransSuccessful = true;
+                                isTransSuccessful = true;
+                            }
                             break;
                         case 4:
-                            if (thisPlayer.hasSufficientCoins(150))
+                            if (thisPlayer.hasSufficientCoins(150)){
                                 thisPlayer.addToPlayerInventory("🥇 Gold Trophy");
-                            isTransSuccessful = true;
+                                isTransSuccessful = true;
+                            }
                             
                         
 

@@ -184,7 +184,7 @@ public class Game {
             }
             else {
                 String getCurrentPlace = gameGrid[row][col];
-                if (getCurrentPlace == " - ") { // if a place is blank, a move is valid
+                if (getCurrentPlace == "-") { // if a place is blank, a move is valid
                     return true;
                 }
 

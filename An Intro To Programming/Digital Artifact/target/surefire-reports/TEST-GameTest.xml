@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="GameTest" time="0.055" tests="11" errors="0" skipped="0" failures="3">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="GameTest" time="0.184" tests="11" errors="0" skipped="0" failures="0">
   <properties>
     <property name="java.specification.version" value="25"/>
     <property name="sun.jnu.encoding" value="UTF-8"/>
@@ -11,7 +11,7 @@
     <property name="java.vm.specification.version" value="25"/>
     <property name="sun.java.launcher" value="SUN_STANDARD"/>
     <property name="sun.boot.library.path" value="/usr/local/sdkman/candidates/java/25.0.4+1-ms/lib"/>
-    <property name="sun.java.command" value="/workspaces/Digital-Artifact-ITP/An Intro To Programming/Digital Artifact/target/surefire/surefirebooter-20261216070013929_3.jar /workspaces/Digital-Artifact-ITP/An Intro To Programming/Digital Artifact/target/surefire 2026-12-16T07-00-13_662-jvmRun1 surefire-20261216070013929_1tmp surefire_0-20261216070013929_2tmp"/>
+    <property name="sun.java.command" value="/workspaces/Digital-Artifact-ITP/An Intro To Programming/Digital Artifact/target/surefire/surefirebooter-20261216092715771_3.jar /workspaces/Digital-Artifact-ITP/An Intro To Programming/Digital Artifact/target/surefire 2026-12-16T09-27-15_640-jvmRun1 surefire-20261216092715771_1tmp surefire_0-20261216092715771_2tmp"/>
     <property name="jdk.debug" value="release"/>
     <property name="surefire.test.class.path" value="/workspaces/Digital-Artifact-ITP/An Intro To Programming/Digital Artifact/target/test-classes:/workspaces/Digital-Artifact-ITP/An Intro To Programming/Digital Artifact/target/classes:/home/codespace/.m2/repository/org/junit/jupiter/junit-jupiter/5.11.4/junit-jupiter-5.11.4.jar:/home/codespace/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.11.4/junit-jupiter-api-5.11.4.jar:/home/codespace/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/home/codespace/.m2/repository/org/junit/platform/junit-platform-commons/1.11.4/junit-platform-commons-1.11.4.jar:/home/codespace/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/home/codespace/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.11.4/junit-jupiter-params-5.11.4.jar:/home/codespace/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.11.4/junit-jupiter-engine-5.11.4.jar:/home/codespace/.m2/repository/org/junit/platform/junit-platform-engine/1.11.4/junit-platform-engine-1.11.4.jar:"/>
     <property name="sun.cpu.endian" value="little"/>
@@ -26,7 +26,7 @@
     <property name="line.separator" value="&#10;"/>
     <property name="java.specification.name" value="Java Platform API Specification"/>
     <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
-    <property name="surefire.real.class.path" value="/workspaces/Digital-Artifact-ITP/An Intro To Programming/Digital Artifact/target/surefire/surefirebooter-20261216070013929_3.jar"/>
+    <property name="surefire.real.class.path" value="/workspaces/Digital-Artifact-ITP/An Intro To Programming/Digital Artifact/target/surefire/surefirebooter-20261216092715771_3.jar"/>
     <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
     <property name="java.runtime.version" value="25.0.4.1+1-LTS"/>
     <property name="user.name" value="codespace"/>
@@ -54,7 +54,7 @@
     <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
     <property name="java.class.version" value="69.0"/>
   </properties>
-  <testcase name="checkDiagnoalWinning" classname="GameTest" time="0.008">
+  <testcase name="checkDiagnoalWinning" classname="GameTest" time="0.014">
     <system-out><![CDATA[ Testing TC-19 -> Checking diagonal winning
 A new game has been created!
 loading players from the previous game....
@@ -64,8 +64,6 @@ loading players from the previous game....
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -74,8 +72,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -84,8 +80,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -94,8 +88,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -104,8 +96,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -114,8 +104,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -124,8 +112,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
   |  0   | 1    | 2 
 0 | x    | o    | x   
@@ -134,7 +120,7 @@ OliverSuccesfully placed your symbol at the position indicated.
 Congrats Oliver you have won the game of noughts and crosses!
 ]]></system-out>
   </testcase>
-  <testcase name="checkHorizontalWinning" classname="GameTest" time="0.004">
+  <testcase name="checkHorizontalWinning" classname="GameTest" time="0.013">
     <system-out><![CDATA[ Testing TC-18 -> Checking horizontal winning
 A new game has been created!
 loading players from the previous game....
@@ -144,8 +130,6 @@ loading players from the previous game....
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -154,8 +138,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -164,8 +146,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -174,8 +154,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -184,8 +162,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -194,8 +170,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -204,8 +178,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
   |  0   | 1    | 2 
 0 | x    | o    | x   
@@ -214,19 +186,7 @@ OliverSuccesfully placed your symbol at the position indicated.
 Congrats Oliver you have won the game of noughts and crosses!
 ]]></system-out>
   </testcase>
-  <testcase name="testValidCol" classname="GameTest" time="0.004">
-    <failure message="expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
-	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
-	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
-	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
-	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
-	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:31)
-	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:183)
-	at GameTest.testValidCol(GameTest.java:56)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
-]]></failure>
+  <testcase name="testValidCol" classname="GameTest" time="0.022">
     <system-out><![CDATA[Testing test 13 placing a valid move
 A new game has been created!
 loading players from the previous game....
@@ -236,8 +196,6 @@ loading players from the previous game....
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -246,8 +204,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -256,8 +212,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -266,8 +220,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -276,8 +228,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -286,8 +236,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -296,30 +244,15 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
   |  0   | 1    | 2 
 0 | x    | o    | x   
 1 | o    | x    | o   
 2 | x    | -    | -   
 Congrats Oliver you have won the game of noughts and crosses!
-A player has already placed here, hence this move is not valid - please place elsewhere
 ]]></system-out>
   </testcase>
-  <testcase name="testValidRow" classname="GameTest" time="0.003">
-    <failure message="expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
-	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
-	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
-	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
-	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
-	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:31)
-	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:183)
-	at GameTest.testValidRow(GameTest.java:38)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
-]]></failure>
+  <testcase name="testValidRow" classname="GameTest" time="0.02">
     <system-out><![CDATA[Testing test 11 placing a valid move
 A new game has been created!
 loading players from the previous game....
@@ -329,8 +262,6 @@ loading players from the previous game....
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -339,8 +270,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -349,8 +278,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -359,8 +286,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -369,8 +294,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -379,8 +302,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -389,18 +310,15 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
   |  0   | 1    | 2 
 0 | x    | o    | x   
 1 | o    | x    | o   
 2 | x    | -    | -   
 Congrats Oliver you have won the game of noughts and crosses!
-A player has already placed here, hence this move is not valid - please place elsewhere
 ]]></system-out>
   </testcase>
-  <testcase name="testCompletingTurn" classname="GameTest" time="0.002">
+  <testcase name="testCompletingTurn" classname="GameTest" time="0.02">
     <system-out><![CDATA[ Testing TC-16 -> Checking compleing a turn
 A new game has been created!
 loading players from the previous game....
@@ -410,8 +328,6 @@ loading players from the previous game....
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -420,8 +336,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -430,8 +344,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -440,8 +352,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -450,8 +360,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -460,8 +368,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -470,8 +376,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
   |  0   | 1    | 2 
 0 | x    | o    | x   
@@ -481,19 +385,7 @@ Congrats Oliver you have won the game of noughts and crosses!
 It's now Oliver's turn
 ]]></system-out>
   </testcase>
-  <testcase name="checkIfSquareIsFree" classname="GameTest" time="0.002">
-    <failure message="expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
-	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
-	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
-	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
-	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
-	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:31)
-	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:183)
-	at GameTest.checkIfSquareIsFree(GameTest.java:65)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
-]]></failure>
+  <testcase name="checkIfSquareIsFree" classname="GameTest" time="0.024">
     <system-out><![CDATA[TC-14 -> checking if a square is free...
 A new game has been created!
 loading players from the previous game....
@@ -503,8 +395,6 @@ loading players from the previous game....
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -513,8 +403,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -523,8 +411,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -533,8 +419,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -543,8 +427,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -553,8 +435,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -563,18 +443,15 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
   |  0   | 1    | 2 
 0 | x    | o    | x   
 1 | o    | x    | o   
 2 | x    | -    | -   
 Congrats Oliver you have won the game of noughts and crosses!
-A player has already placed here, hence this move is not valid - please place elsewhere
 ]]></system-out>
   </testcase>
-  <testcase name="checkIfMoveIsBlocked" classname="GameTest" time="0.002">
+  <testcase name="checkIfMoveIsBlocked" classname="GameTest" time="0.009">
     <system-out><![CDATA[TC-15 -> Checking you cannot play in a taken square
 A new game has been created!
 loading players from the previous game....
@@ -584,8 +461,6 @@ loading players from the previous game....
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -594,8 +469,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -604,8 +477,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -614,8 +485,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -624,8 +493,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -634,8 +501,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -644,8 +509,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
   |  0   | 1    | 2 
 0 | x    | o    | x   
@@ -655,7 +518,7 @@ Congrats Oliver you have won the game of noughts and crosses!
 A player has already placed here, hence this move is not valid - please place elsewhere
 ]]></system-out>
   </testcase>
-  <testcase name="checkWinner" classname="GameTest" time="0.003">
+  <testcase name="checkWinner" classname="GameTest" time="0.004">
     <system-out><![CDATA[ Testing TC-20 -> check end of game display status
 A new game has been created!
 loading players from the previous game....
@@ -665,8 +528,6 @@ loading players from the previous game....
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -675,8 +536,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -685,8 +544,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -695,8 +552,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -705,8 +560,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -715,8 +568,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -725,8 +576,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
   |  0   | 1    | 2 
 0 | x    | o    | x   
@@ -735,7 +584,7 @@ OliverSuccesfully placed your symbol at the position indicated.
 Congrats Oliver you have won the game of noughts and crosses!
 ]]></system-out>
   </testcase>
-  <testcase name="checkVerticalWinning" classname="GameTest" time="0.005">
+  <testcase name="checkVerticalWinning" classname="GameTest" time="0.006">
     <system-out><![CDATA[ Testing TC-17 -> Checking vertical winning
 A new game has been created!
 loading players from the previous game....
@@ -745,8 +594,6 @@ loading players from the previous game....
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -755,8 +602,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -765,8 +610,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -775,8 +618,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -785,8 +626,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -795,8 +634,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -805,8 +642,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
   |  0   | 1    | 2 
 0 | x    | o    | x   
@@ -815,7 +650,7 @@ OliverSuccesfully placed your symbol at the position indicated.
 Congrats Oliver you have won the game of noughts and crosses!
 ]]></system-out>
   </testcase>
-  <testcase name="testInvalidCol" classname="GameTest" time="0.007">
+  <testcase name="testInvalidCol" classname="GameTest" time="0.001">
     <system-out><![CDATA[Testing test 12: placing an invalid move
 A new game has been created!
 loading players from the previous game....
@@ -825,8 +660,6 @@ loading players from the previous game....
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -835,8 +668,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -845,8 +676,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -855,8 +684,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -865,8 +692,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -875,8 +700,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -885,8 +708,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
   |  0   | 1    | 2 
 0 | x    | o    | x   
@@ -896,7 +717,7 @@ Congrats Oliver you have won the game of noughts and crosses!
 The row and column you have entered is not valid, please enter a row and column between 0-2
 ]]></system-out>
   </testcase>
-  <testcase name="testInvalidRow" classname="GameTest" time="0.004">
+  <testcase name="testInvalidRow" classname="GameTest" time="0.001">
     <system-out><![CDATA[Testing test 10: placing an invalid move
 A new game has been created!
 loading players from the previous game....
@@ -906,8 +727,6 @@ loading players from the previous game....
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -916,8 +735,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -926,8 +743,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -936,8 +751,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -946,8 +759,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -956,8 +767,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
 It's now Oliver's turn
   |  0   | 1    | 2 
@@ -966,8 +775,6 @@ It's now Oliver's turn
 2 | -    | -    | -   
 Please enter the row of the square you would like to place at: 
 Please enter the col of the square you wish to place at: 
-A player has already placed here, hence this move is not valid - please place elsewhere
-This square has already been taken, please enter the location of a square that has not yet been played at 
 OliverSuccesfully placed your symbol at the position indicated.
   |  0   | 1    | 2 
 0 | x    | o    | x   

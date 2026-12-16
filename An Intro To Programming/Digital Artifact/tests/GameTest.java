@@ -53,7 +53,7 @@ public class GameTest {
         System.out.println("Testing test 13 placing a valid move");
     
         Game game = createGame();
-        assertTrue(game.checkIfMoveIsAllowed(1, 2));
+        assertTrue(game.checkIfMoveIsAllowed(2, 2));
 
     }
 

@@ -6,3 +6,7 @@ Players may wish to recall their save file, for their local statistics and coins
 
 Github repo + Revision control can be found here:
 https://github.com/OliverASparks/Digital-Artifact-ITP
+
+J unit testing:
+Run tests individually or use "mvn clean test"
+Please open all files and make sure you have j unit/ maven installed for it to work!

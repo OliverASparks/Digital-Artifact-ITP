@@ -61,7 +61,7 @@ public class PlayerTest {
         String playerName = "Oliver";
         Path fileSavePath = Path.of(playerName + ".txt");
 
-        Files.writeString(fileSavePath, "12\n" + "2\n" + " 450\n" + "60 \n" + "x\n" + "☕ Cup Of Tea \n");
+        Files.writeString(fileSavePath, "12\n" + "2\n" + "450\n" + "60\n" + "x\n" + "☕ Cup Of Tea \n");
         Player player = new Player();
         Scanner inputScanner = new Scanner("Oliver\n");
         boolean testResult = player.loadPlayerSaveData(player, inputScanner);

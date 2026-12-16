@@ -42,8 +42,14 @@ public class Player {
                     break;
                 }
                 else if (onboardMode == 2) { // if 2 is chosen, load a players saved data
-                    loadPlayerSaveData(this, inputScanner);
-                    break;
+                    boolean isSaveLoadSuccesful = loadPlayerSaveData(this, inputScanner);
+                    if (isSaveLoadSuccesful == true) {
+                        break;
+                    }
+                    else {
+                        System.out.println("That isnt a valid save file. please try again.");
+                    }
+                    
 
                 }
             
