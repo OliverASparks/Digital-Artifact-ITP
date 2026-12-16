@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="MainTest" time="0.154" tests="1" errors="0" skipped="0" failures="0">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="MainTest" time="0.72" tests="9" errors="0" skipped="0" failures="1">
   <properties>
     <property name="java.specification.version" value="25"/>
     <property name="sun.jnu.encoding" value="UTF-8"/>
@@ -11,7 +11,7 @@
     <property name="java.vm.specification.version" value="25"/>
     <property name="sun.java.launcher" value="SUN_STANDARD"/>
     <property name="sun.boot.library.path" value="/usr/local/sdkman/candidates/java/25.0.4+1-ms/lib"/>
-    <property name="sun.java.command" value="/workspaces/Digital-Artifact-ITP/An Intro To Programming/Digital Artifact/target/surefire/surefirebooter-20261214143620104_3.jar /workspaces/Digital-Artifact-ITP/An Intro To Programming/Digital Artifact/target/surefire 2026-12-14T14-36-19_964-jvmRun1 surefire-20261214143620104_1tmp surefire_0-20261214143620104_2tmp"/>
+    <property name="sun.java.command" value="/workspaces/Digital-Artifact-ITP/An Intro To Programming/Digital Artifact/target/surefire/surefirebooter-20261216070013929_3.jar /workspaces/Digital-Artifact-ITP/An Intro To Programming/Digital Artifact/target/surefire 2026-12-16T07-00-13_662-jvmRun1 surefire-20261216070013929_1tmp surefire_0-20261216070013929_2tmp"/>
     <property name="jdk.debug" value="release"/>
     <property name="surefire.test.class.path" value="/workspaces/Digital-Artifact-ITP/An Intro To Programming/Digital Artifact/target/test-classes:/workspaces/Digital-Artifact-ITP/An Intro To Programming/Digital Artifact/target/classes:/home/codespace/.m2/repository/org/junit/jupiter/junit-jupiter/5.11.4/junit-jupiter-5.11.4.jar:/home/codespace/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.11.4/junit-jupiter-api-5.11.4.jar:/home/codespace/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/home/codespace/.m2/repository/org/junit/platform/junit-platform-commons/1.11.4/junit-platform-commons-1.11.4.jar:/home/codespace/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/home/codespace/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.11.4/junit-jupiter-params-5.11.4.jar:/home/codespace/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.11.4/junit-jupiter-engine-5.11.4.jar:/home/codespace/.m2/repository/org/junit/platform/junit-platform-engine/1.11.4/junit-platform-engine-1.11.4.jar:"/>
     <property name="sun.cpu.endian" value="little"/>
@@ -26,13 +26,13 @@
     <property name="line.separator" value="&#10;"/>
     <property name="java.specification.name" value="Java Platform API Specification"/>
     <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
-    <property name="surefire.real.class.path" value="/workspaces/Digital-Artifact-ITP/An Intro To Programming/Digital Artifact/target/surefire/surefirebooter-20261214143620104_3.jar"/>
+    <property name="surefire.real.class.path" value="/workspaces/Digital-Artifact-ITP/An Intro To Programming/Digital Artifact/target/surefire/surefirebooter-20261216070013929_3.jar"/>
     <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
     <property name="java.runtime.version" value="25.0.4.1+1-LTS"/>
     <property name="user.name" value="codespace"/>
     <property name="stdout.encoding" value="UTF-8"/>
     <property name="path.separator" value=":"/>
-    <property name="os.version" value="6.8.0-1070-azure"/>
+    <property name="os.version" value="6.8.0-1073-azure"/>
     <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
     <property name="file.encoding" value="UTF-8"/>
     <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
@@ -54,5 +54,911 @@
     <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
     <property name="java.class.version" value="69.0"/>
   </properties>
-  <testcase name="testMove" classname="MainTest" time="0.083"/>
+  <testcase name="testPlayerShopSelection" classname="MainTest" time="0.21">
+    <system-out><![CDATA[Testing TC24 -> Shop Selection
+A new game has been created!
+Hello and welcome to the noughts and crosses game. Let's customise your experience here
+--------------------------------------------------------------
+Would you like to 
+1) create a player 
+2) Load a player from save
+Hello New Player: What is your name? 
+Welcome Oliver, what symbol would you like to play as ? 
+Thank you! We have succesfully onboarded you to the game, Oliver
+Hello and welcome to the noughts and crosses game. Let's customise your experience here
+--------------------------------------------------------------
+Would you like to 
+1) create a player 
+2) Load a player from save
+Hello New Player: What is your name? 
+Welcome Jon, what symbol would you like to play as ? 
+Thank you! We have succesfully onboarded you to the game, Jon
+  |  0   | 1    | 2 
+0 | -    | -    | -   
+1 | -    | -    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+OliverSuccesfully placed your symbol at the position indicated.
+It's now Jon's turn
+  |  0   | 1    | 2 
+0 | x    | -    | -   
+1 | -    | -    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+JonSuccesfully placed your symbol at the position indicated.
+It's now Oliver's turn
+  |  0   | 1    | 2 
+0 | x    | o    | -   
+1 | -    | -    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+OliverSuccesfully placed your symbol at the position indicated.
+It's now Jon's turn
+  |  0   | 1    | 2 
+0 | x    | o    | x   
+1 | -    | -    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+JonSuccesfully placed your symbol at the position indicated.
+It's now Oliver's turn
+  |  0   | 1    | 2 
+0 | x    | o    | x   
+1 | o    | -    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+OliverSuccesfully placed your symbol at the position indicated.
+It's now Jon's turn
+  |  0   | 1    | 2 
+0 | x    | o    | x   
+1 | o    | x    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+JonSuccesfully placed your symbol at the position indicated.
+It's now Oliver's turn
+  |  0   | 1    | 2 
+0 | x    | o    | x   
+1 | o    | x    | o   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+OliverSuccesfully placed your symbol at the position indicated.
+  |  0   | 1    | 2 
+0 | x    | o    | x   
+1 | o    | x    | o   
+2 | x    | -    | -   
+Congrats Oliver you have won the game of noughts and crosses!
+Please enter the name of the player of whom wishes to buy this item
+]]></system-out>
+  </testcase>
+  <testcase name="testCoinsAdded" classname="MainTest" time="0.074">
+    <system-out><![CDATA[Testing TC29 -> Adding Coins
+A new game has been created!
+Hello and welcome to the noughts and crosses game. Let's customise your experience here
+--------------------------------------------------------------
+Would you like to 
+1) create a player 
+2) Load a player from save
+Hello New Player: What is your name? 
+Welcome Oliver, what symbol would you like to play as ? 
+Thank you! We have succesfully onboarded you to the game, Oliver
+Hello and welcome to the noughts and crosses game. Let's customise your experience here
+--------------------------------------------------------------
+Would you like to 
+1) create a player 
+2) Load a player from save
+Hello New Player: What is your name? 
+Welcome Jon, what symbol would you like to play as ? 
+Thank you! We have succesfully onboarded you to the game, Jon
+  |  0   | 1    | 2 
+0 | -    | -    | -   
+1 | -    | -    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+OliverSuccesfully placed your symbol at the position indicated.
+It's now Jon's turn
+  |  0   | 1    | 2 
+0 | x    | -    | -   
+1 | -    | -    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+JonSuccesfully placed your symbol at the position indicated.
+It's now Oliver's turn
+  |  0   | 1    | 2 
+0 | x    | o    | -   
+1 | -    | -    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+OliverSuccesfully placed your symbol at the position indicated.
+It's now Jon's turn
+  |  0   | 1    | 2 
+0 | x    | o    | x   
+1 | -    | -    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+JonSuccesfully placed your symbol at the position indicated.
+It's now Oliver's turn
+  |  0   | 1    | 2 
+0 | x    | o    | x   
+1 | o    | -    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+OliverSuccesfully placed your symbol at the position indicated.
+It's now Jon's turn
+  |  0   | 1    | 2 
+0 | x    | o    | x   
+1 | o    | x    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+JonSuccesfully placed your symbol at the position indicated.
+It's now Oliver's turn
+  |  0   | 1    | 2 
+0 | x    | o    | x   
+1 | o    | x    | o   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+OliverSuccesfully placed your symbol at the position indicated.
+  |  0   | 1    | 2 
+0 | x    | o    | x   
+1 | o    | x    | o   
+2 | x    | -    | -   
+Congrats Oliver you have won the game of noughts and crosses!
+]]></system-out>
+  </testcase>
+  <testcase name="testPlayerStats" classname="MainTest" time="0.082">
+    <system-out><![CDATA[Testing TC21 -> Viewing Player statistics
+A new game has been created!
+Hello and welcome to the noughts and crosses game. Let's customise your experience here
+--------------------------------------------------------------
+Would you like to 
+1) create a player 
+2) Load a player from save
+Hello New Player: What is your name? 
+Welcome Oliver, what symbol would you like to play as ? 
+Thank you! We have succesfully onboarded you to the game, Oliver
+Hello and welcome to the noughts and crosses game. Let's customise your experience here
+--------------------------------------------------------------
+Would you like to 
+1) create a player 
+2) Load a player from save
+Hello New Player: What is your name? 
+Welcome Jon, what symbol would you like to play as ? 
+Thank you! We have succesfully onboarded you to the game, Jon
+  |  0   | 1    | 2 
+0 | -    | -    | -   
+1 | -    | -    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+OliverSuccesfully placed your symbol at the position indicated.
+It's now Jon's turn
+  |  0   | 1    | 2 
+0 | x    | -    | -   
+1 | -    | -    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+JonSuccesfully placed your symbol at the position indicated.
+It's now Oliver's turn
+  |  0   | 1    | 2 
+0 | x    | o    | -   
+1 | -    | -    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+OliverSuccesfully placed your symbol at the position indicated.
+It's now Jon's turn
+  |  0   | 1    | 2 
+0 | x    | o    | x   
+1 | -    | -    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+JonSuccesfully placed your symbol at the position indicated.
+It's now Oliver's turn
+  |  0   | 1    | 2 
+0 | x    | o    | x   
+1 | o    | -    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+OliverSuccesfully placed your symbol at the position indicated.
+It's now Jon's turn
+  |  0   | 1    | 2 
+0 | x    | o    | x   
+1 | o    | x    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+JonSuccesfully placed your symbol at the position indicated.
+It's now Oliver's turn
+  |  0   | 1    | 2 
+0 | x    | o    | x   
+1 | o    | x    | o   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+OliverSuccesfully placed your symbol at the position indicated.
+  |  0   | 1    | 2 
+0 | x    | o    | x   
+1 | o    | x    | o   
+2 | x    | -    | -   
+Congrats Oliver you have won the game of noughts and crosses!
+VIEWING PLAYER STATISTICS
+--------------Oliver--------------
+Player Name: Oliver
+Player Symbol: x
+Player Wins: 1
+Player Matches Played: 1
+Player XP: 5
+Current Coin Amount: 5
+----------------------------------------------------
+--------------Jon--------------
+Player Name: Jon
+Player Symbol: o
+Player Wins: 0
+Player Matches Played: 1
+Player XP: 5
+Current Coin Amount: 5
+----------------------------------------------------
+]]></system-out>
+  </testcase>
+  <testcase name="testShopExit" classname="MainTest" time="0.056">
+    <system-out><![CDATA[Testing TC26 -> exiting the shop
+A new game has been created!
+Hello and welcome to the noughts and crosses game. Let's customise your experience here
+--------------------------------------------------------------
+Would you like to 
+1) create a player 
+2) Load a player from save
+Hello New Player: What is your name? 
+Welcome Oliver, what symbol would you like to play as ? 
+Thank you! We have succesfully onboarded you to the game, Oliver
+Hello and welcome to the noughts and crosses game. Let's customise your experience here
+--------------------------------------------------------------
+Would you like to 
+1) create a player 
+2) Load a player from save
+Hello New Player: What is your name? 
+Welcome Jon, what symbol would you like to play as ? 
+Thank you! We have succesfully onboarded you to the game, Jon
+  |  0   | 1    | 2 
+0 | -    | -    | -   
+1 | -    | -    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+OliverSuccesfully placed your symbol at the position indicated.
+It's now Jon's turn
+  |  0   | 1    | 2 
+0 | x    | -    | -   
+1 | -    | -    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+JonSuccesfully placed your symbol at the position indicated.
+It's now Oliver's turn
+  |  0   | 1    | 2 
+0 | x    | o    | -   
+1 | -    | -    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+OliverSuccesfully placed your symbol at the position indicated.
+It's now Jon's turn
+  |  0   | 1    | 2 
+0 | x    | o    | x   
+1 | -    | -    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+JonSuccesfully placed your symbol at the position indicated.
+It's now Oliver's turn
+  |  0   | 1    | 2 
+0 | x    | o    | x   
+1 | o    | -    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+OliverSuccesfully placed your symbol at the position indicated.
+It's now Jon's turn
+  |  0   | 1    | 2 
+0 | x    | o    | x   
+1 | o    | x    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+JonSuccesfully placed your symbol at the position indicated.
+It's now Oliver's turn
+  |  0   | 1    | 2 
+0 | x    | o    | x   
+1 | o    | x    | o   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+OliverSuccesfully placed your symbol at the position indicated.
+  |  0   | 1    | 2 
+0 | x    | o    | x   
+1 | o    | x    | o   
+2 | x    | -    | -   
+Congrats Oliver you have won the game of noughts and crosses!
+Welcome to the shop. Please enter the number of the item you wish to buy/equip. Enter 0 to exit the shop.
+------------------------------------NAME TAGS--------------------------------
+1) 'VIP Name Tag' - 100 coins
+------------------------------------Trophy Collectables--------------------------------
+2) 'Bronze Trophy' - 50 coins
+3) 'Silver Trophy' - 100 coins
+4) 'Gold Trophy' - 150 coins
+------------------------------------------------------------------------------------
+Please enter the number of the item you wish to buy/equip. Enter 0 to exit the shop.
+]]></system-out>
+  </testcase>
+  <testcase name="testShopView" classname="MainTest" time="0.049">
+    <system-out><![CDATA[Testing TC23 -> Viewing the shop
+A new game has been created!
+Hello and welcome to the noughts and crosses game. Let's customise your experience here
+--------------------------------------------------------------
+Would you like to 
+1) create a player 
+2) Load a player from save
+Hello New Player: What is your name? 
+Welcome Oliver, what symbol would you like to play as ? 
+Thank you! We have succesfully onboarded you to the game, Oliver
+Hello and welcome to the noughts and crosses game. Let's customise your experience here
+--------------------------------------------------------------
+Would you like to 
+1) create a player 
+2) Load a player from save
+Hello New Player: What is your name? 
+Welcome Jon, what symbol would you like to play as ? 
+Thank you! We have succesfully onboarded you to the game, Jon
+  |  0   | 1    | 2 
+0 | -    | -    | -   
+1 | -    | -    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+OliverSuccesfully placed your symbol at the position indicated.
+It's now Jon's turn
+  |  0   | 1    | 2 
+0 | x    | -    | -   
+1 | -    | -    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+JonSuccesfully placed your symbol at the position indicated.
+It's now Oliver's turn
+  |  0   | 1    | 2 
+0 | x    | o    | -   
+1 | -    | -    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+OliverSuccesfully placed your symbol at the position indicated.
+It's now Jon's turn
+  |  0   | 1    | 2 
+0 | x    | o    | x   
+1 | -    | -    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+JonSuccesfully placed your symbol at the position indicated.
+It's now Oliver's turn
+  |  0   | 1    | 2 
+0 | x    | o    | x   
+1 | o    | -    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+OliverSuccesfully placed your symbol at the position indicated.
+It's now Jon's turn
+  |  0   | 1    | 2 
+0 | x    | o    | x   
+1 | o    | x    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+JonSuccesfully placed your symbol at the position indicated.
+It's now Oliver's turn
+  |  0   | 1    | 2 
+0 | x    | o    | x   
+1 | o    | x    | o   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+OliverSuccesfully placed your symbol at the position indicated.
+  |  0   | 1    | 2 
+0 | x    | o    | x   
+1 | o    | x    | o   
+2 | x    | -    | -   
+Congrats Oliver you have won the game of noughts and crosses!
+Please enter the name of the player of whom wishes to buy this item
+Sorry, you do not have enough coins to purchase this item. You currently have 5 coins, and50 are required to complete this transaction.
+]]></system-out>
+  </testcase>
+  <testcase name="testInvalidPlayerShopSelection" classname="MainTest" time="0.025">
+    <system-out><![CDATA[Testing TC25 -> Invalid Shop Selection
+A new game has been created!
+Hello and welcome to the noughts and crosses game. Let's customise your experience here
+--------------------------------------------------------------
+Would you like to 
+1) create a player 
+2) Load a player from save
+Hello New Player: What is your name? 
+Welcome Oliver, what symbol would you like to play as ? 
+Thank you! We have succesfully onboarded you to the game, Oliver
+Hello and welcome to the noughts and crosses game. Let's customise your experience here
+--------------------------------------------------------------
+Would you like to 
+1) create a player 
+2) Load a player from save
+Hello New Player: What is your name? 
+Welcome Jon, what symbol would you like to play as ? 
+Thank you! We have succesfully onboarded you to the game, Jon
+  |  0   | 1    | 2 
+0 | -    | -    | -   
+1 | -    | -    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+OliverSuccesfully placed your symbol at the position indicated.
+It's now Jon's turn
+  |  0   | 1    | 2 
+0 | x    | -    | -   
+1 | -    | -    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+JonSuccesfully placed your symbol at the position indicated.
+It's now Oliver's turn
+  |  0   | 1    | 2 
+0 | x    | o    | -   
+1 | -    | -    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+OliverSuccesfully placed your symbol at the position indicated.
+It's now Jon's turn
+  |  0   | 1    | 2 
+0 | x    | o    | x   
+1 | -    | -    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+JonSuccesfully placed your symbol at the position indicated.
+It's now Oliver's turn
+  |  0   | 1    | 2 
+0 | x    | o    | x   
+1 | o    | -    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+OliverSuccesfully placed your symbol at the position indicated.
+It's now Jon's turn
+  |  0   | 1    | 2 
+0 | x    | o    | x   
+1 | o    | x    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+JonSuccesfully placed your symbol at the position indicated.
+It's now Oliver's turn
+  |  0   | 1    | 2 
+0 | x    | o    | x   
+1 | o    | x    | o   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+OliverSuccesfully placed your symbol at the position indicated.
+  |  0   | 1    | 2 
+0 | x    | o    | x   
+1 | o    | x    | o   
+2 | x    | -    | -   
+Congrats Oliver you have won the game of noughts and crosses!
+Please enter the name of the player of whom wishes to buy this item
+]]></system-out>
+  </testcase>
+  <testcase name="testSuccesfulShopTrans" classname="MainTest" time="0.015">
+    <system-out><![CDATA[Testing TC28 -> Succesful shop transaction
+A new game has been created!
+Hello and welcome to the noughts and crosses game. Let's customise your experience here
+--------------------------------------------------------------
+Would you like to 
+1) create a player 
+2) Load a player from save
+Hello New Player: What is your name? 
+Welcome Oliver, what symbol would you like to play as ? 
+Thank you! We have succesfully onboarded you to the game, Oliver
+Hello and welcome to the noughts and crosses game. Let's customise your experience here
+--------------------------------------------------------------
+Would you like to 
+1) create a player 
+2) Load a player from save
+Hello New Player: What is your name? 
+Welcome Jon, what symbol would you like to play as ? 
+Thank you! We have succesfully onboarded you to the game, Jon
+  |  0   | 1    | 2 
+0 | -    | -    | -   
+1 | -    | -    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+OliverSuccesfully placed your symbol at the position indicated.
+It's now Jon's turn
+  |  0   | 1    | 2 
+0 | x    | -    | -   
+1 | -    | -    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+JonSuccesfully placed your symbol at the position indicated.
+It's now Oliver's turn
+  |  0   | 1    | 2 
+0 | x    | o    | -   
+1 | -    | -    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+OliverSuccesfully placed your symbol at the position indicated.
+It's now Jon's turn
+  |  0   | 1    | 2 
+0 | x    | o    | x   
+1 | -    | -    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+JonSuccesfully placed your symbol at the position indicated.
+It's now Oliver's turn
+  |  0   | 1    | 2 
+0 | x    | o    | x   
+1 | o    | -    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+OliverSuccesfully placed your symbol at the position indicated.
+It's now Jon's turn
+  |  0   | 1    | 2 
+0 | x    | o    | x   
+1 | o    | x    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+JonSuccesfully placed your symbol at the position indicated.
+It's now Oliver's turn
+  |  0   | 1    | 2 
+0 | x    | o    | x   
+1 | o    | x    | o   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+OliverSuccesfully placed your symbol at the position indicated.
+  |  0   | 1    | 2 
+0 | x    | o    | x   
+1 | o    | x    | o   
+2 | x    | -    | -   
+Congrats Oliver you have won the game of noughts and crosses!
+Please enter the name of the player of whom wishes to buy this item
+]]></system-out>
+  </testcase>
+  <testcase name="testPlayerTrophies" classname="MainTest" time="0.012">
+    <system-out><![CDATA[Testing TC22 -> Viewing Player trophies
+A new game has been created!
+Hello and welcome to the noughts and crosses game. Let's customise your experience here
+--------------------------------------------------------------
+Would you like to 
+1) create a player 
+2) Load a player from save
+Hello New Player: What is your name? 
+Welcome Oliver, what symbol would you like to play as ? 
+Thank you! We have succesfully onboarded you to the game, Oliver
+Hello and welcome to the noughts and crosses game. Let's customise your experience here
+--------------------------------------------------------------
+Would you like to 
+1) create a player 
+2) Load a player from save
+Hello New Player: What is your name? 
+Welcome Jon, what symbol would you like to play as ? 
+Thank you! We have succesfully onboarded you to the game, Jon
+  |  0   | 1    | 2 
+0 | -    | -    | -   
+1 | -    | -    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+OliverSuccesfully placed your symbol at the position indicated.
+It's now Jon's turn
+  |  0   | 1    | 2 
+0 | x    | -    | -   
+1 | -    | -    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+JonSuccesfully placed your symbol at the position indicated.
+It's now Oliver's turn
+  |  0   | 1    | 2 
+0 | x    | o    | -   
+1 | -    | -    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+OliverSuccesfully placed your symbol at the position indicated.
+It's now Jon's turn
+  |  0   | 1    | 2 
+0 | x    | o    | x   
+1 | -    | -    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+JonSuccesfully placed your symbol at the position indicated.
+It's now Oliver's turn
+  |  0   | 1    | 2 
+0 | x    | o    | x   
+1 | o    | -    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+OliverSuccesfully placed your symbol at the position indicated.
+It's now Jon's turn
+  |  0   | 1    | 2 
+0 | x    | o    | x   
+1 | o    | x    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+JonSuccesfully placed your symbol at the position indicated.
+It's now Oliver's turn
+  |  0   | 1    | 2 
+0 | x    | o    | x   
+1 | o    | x    | o   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+OliverSuccesfully placed your symbol at the position indicated.
+  |  0   | 1    | 2 
+0 | x    | o    | x   
+1 | o    | x    | o   
+2 | x    | -    | -   
+Congrats Oliver you have won the game of noughts and crosses!
+VIEWING PLAYER TROPHIES
+--------------Oliver--------------
+☕ Cup of Tea
+----------------------------------------------------
+--------------Jon--------------
+☕ Cup of Tea
+----------------------------------------------------
+]]></system-out>
+  </testcase>
+  <testcase name="testPlayerShopSelectionInsufficientCoins" classname="MainTest" time="0.051">
+    <failure message="expected: &lt;false&gt; but was: &lt;true&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: expected: <false> but was: <true>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)
+	at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)
+	at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:31)
+	at org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:231)
+	at MainTest.testPlayerShopSelectionInsufficientCoins(MainTest.java:84)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+]]></failure>
+    <system-out><![CDATA[Testing TC27 -> Shop Selection - not enough coins to purchase
+A new game has been created!
+Hello and welcome to the noughts and crosses game. Let's customise your experience here
+--------------------------------------------------------------
+Would you like to 
+1) create a player 
+2) Load a player from save
+Hello New Player: What is your name? 
+Welcome Oliver, what symbol would you like to play as ? 
+Thank you! We have succesfully onboarded you to the game, Oliver
+Hello and welcome to the noughts and crosses game. Let's customise your experience here
+--------------------------------------------------------------
+Would you like to 
+1) create a player 
+2) Load a player from save
+Hello New Player: What is your name? 
+Welcome Jon, what symbol would you like to play as ? 
+Thank you! We have succesfully onboarded you to the game, Jon
+  |  0   | 1    | 2 
+0 | -    | -    | -   
+1 | -    | -    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+OliverSuccesfully placed your symbol at the position indicated.
+It's now Jon's turn
+  |  0   | 1    | 2 
+0 | x    | -    | -   
+1 | -    | -    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+JonSuccesfully placed your symbol at the position indicated.
+It's now Oliver's turn
+  |  0   | 1    | 2 
+0 | x    | o    | -   
+1 | -    | -    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+OliverSuccesfully placed your symbol at the position indicated.
+It's now Jon's turn
+  |  0   | 1    | 2 
+0 | x    | o    | x   
+1 | -    | -    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+JonSuccesfully placed your symbol at the position indicated.
+It's now Oliver's turn
+  |  0   | 1    | 2 
+0 | x    | o    | x   
+1 | o    | -    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+OliverSuccesfully placed your symbol at the position indicated.
+It's now Jon's turn
+  |  0   | 1    | 2 
+0 | x    | o    | x   
+1 | o    | x    | -   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+JonSuccesfully placed your symbol at the position indicated.
+It's now Oliver's turn
+  |  0   | 1    | 2 
+0 | x    | o    | x   
+1 | o    | x    | o   
+2 | -    | -    | -   
+Please enter the row of the square you would like to place at: 
+Please enter the col of the square you wish to place at: 
+A player has already placed here, hence this move is not valid - please place elsewhere
+This square has already been taken, please enter the location of a square that has not yet been played at 
+OliverSuccesfully placed your symbol at the position indicated.
+  |  0   | 1    | 2 
+0 | x    | o    | x   
+1 | o    | x    | o   
+2 | x    | -    | -   
+Congrats Oliver you have won the game of noughts and crosses!
+Please enter the name of the player of whom wishes to buy this item
+Sorry, you do not have enough coins to purchase this item. You currently have 25 coins, and150 are required to complete this transaction.
+]]></system-out>
+  </testcase>
 </testsuite>

@@ -56,10 +56,10 @@ public class PlayerTest {
         assertEquals("o", player.getPlayerSymbol());
     }
     @Test
-    public void testLoadPlayerSaveData() {
+    public void testLoadPlayerSaveData() throws Exception{
         System.out.println("Testing TC-007: Load Player Save Data");
         String playerName = "Oliver";
-        Path fileSavePath = playerName + ".txt";
+        Path fileSavePath = Path.of(playerName + ".txt");
 
         Files.writeString(fileSavePath, "12\n" + "2\n" + " 450\n" + "60 \n" + "x\n" + "☕ Cup Of Tea \n");
         Player player = new Player();
@@ -67,7 +67,7 @@ public class PlayerTest {
         boolean testResult = player.loadPlayerSaveData(player, inputScanner);
         assertTrue(testResult);
         assertEquals("x", player.getPlayerSymbol());
-        assertEquals("450", player.getPlayerXP());
+        assertEquals(450, player.getPlayerXP());
 
         Files.deleteIfExists(fileSavePath);
     }
@@ -76,7 +76,7 @@ public class PlayerTest {
         System.out.println("Testing TC-008: Player Symbol Already Used");
         List <String> playerUsedSymbols = new ArrayList<>();
         playerUsedSymbols.add("x");
-        Player player = new Player(null,0,0,0,0, usedSymbols);
+        Player player = new Player(null,0,0,0,0, playerUsedSymbols);
         Scanner inputScanner = new Scanner("1\nOliver\nx\no\n");
         player.onboard(inputScanner);
         assertEquals("o", player.getPlayerSymbol());
